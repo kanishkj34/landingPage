@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Reverie — Drift off to bedtime stories &amp; sleep relaxation</title>
 <meta name="description" content="Reverie turns screen time into sleep time. Bedtime stories, guided meditation, mystery, horror, true crime and mythology — listened to hands-free with Sleep Mode." />
+<link rel="canonical" href="https://reverieapp.in/" />
+<!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Reverie" />
+<meta property="og:title" content="Reverie — Turn screen time into sleep time" />
+<meta property="og:description" content="Immersive bedtime stories, true crime, mystery and meditation — listened to hands-free with Sleep Mode. Free on iPhone & Android." />
+<meta property="og:url" content="https://reverieapp.in/" />
+<meta property="og:image" content="https://reverieapp.in/og-image.png" /> <!-- TODO: add a 1200x630 share image to your site root -->
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Reverie — Turn screen time into sleep time" />
+<meta name="twitter:description" content="Immersive bedtime stories, true crime, mystery and meditation — hands-free with Sleep Mode. Free on iPhone & Android." />
+<meta name="twitter:image" content="https://reverieapp.in/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -280,7 +293,117 @@
     .p-eq{height:24px}
     .p-sleep{margin-top:22px}
   }
+
+  /* ---- waitlist form ---- */
+  .waitlist{margin-top:26px;position:relative;z-index:1;max-width:440px}
+  .wl-row{display:flex;gap:10px;flex-wrap:wrap}
+  .waitlist input{flex:1 1 200px;min-width:0;background:#0c0a08;border:1px solid var(--line);border-radius:999px;
+    padding:12px 20px;color:var(--text);font-family:inherit;font-size:15px;outline:none;transition:.2s}
+  .waitlist input:focus{border-color:var(--amber)}
+  .waitlist input::placeholder{color:var(--muted-2)}
+  .waitlist .btn{white-space:nowrap}
+  .wl-note{margin-top:12px;font-size:13px;color:var(--muted-2)}
+  .wl-note.ok{color:var(--amber-soft)}
+  .wl-note.err{color:#e8675c}
+
+  /* ---- social icons ---- */
+  .socials{display:flex;gap:12px;margin-top:18px}
+  .socials a{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:var(--surface-2);border:1px solid var(--line);color:var(--muted);transition:.22s}
+  .socials a:hover{color:#1a1306;background:linear-gradient(135deg,var(--amber),var(--amber-deep));border-color:transparent;transform:translateY(-2px)}
+  .socials svg{width:18px;height:18px}
+
+  /* ---- blog cards ---- */
+  .blog-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:860px){.blog-cards{grid-template-columns:1fr}}
+  .blog-card{background:linear-gradient(165deg,var(--surface),var(--bg-2));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+  .blog-card:hover{transform:translateY(-5px);border-color:rgba(242,177,52,.4)}
+  .blog-card .bt{height:150px;overflow:hidden;border-bottom:1px solid var(--line)}
+  .blog-card .bt svg{width:100%;height:100%;display:block;object-fit:cover}
+  .blog-card .bb{padding:22px 24px 24px}
+  .blog-card .bc{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-soft);margin-bottom:10px;display:block}
+  .blog-card h3{font-size:20px;margin-bottom:8px}
+  .blog-card p{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+  .blog-card .bm{font-size:13px;color:var(--muted-2)}
+
+  /* ===== single-page route views ===== */
+  .route-view{display:none}
+  .route-view.active{display:block}
+  .pwrap{max-width:720px;margin:0 auto;padding:0 24px}
+  .route-view .eyebrow{color:var(--amber-soft);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:18px}
+  .route-view article{padding:46px 0 30px}
+  .route-view article h1{font-size:clamp(32px,5.4vw,52px);margin:0 0 22px;max-width:none;text-align:left}
+  .route-view .byline{display:flex;align-items:center;gap:14px;margin-bottom:34px;color:var(--muted);font-size:14.5px;flex-wrap:wrap}
+  .route-view .avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#1a1306;font-size:15px;background:linear-gradient(135deg,var(--amber),var(--amber-deep));flex:none}
+  .route-view .byline b{color:var(--text);font-weight:600}.route-view .byline .dot{color:var(--muted-2)}
+  .route-view figure{margin:0 0 38px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+  .route-view figure svg{display:block;width:100%;height:auto}
+  .route-view figcaption{font-size:13px;color:var(--muted-2);padding:12px 18px;text-align:center;font-style:italic}
+  .route-view .lead{font-size:20px;color:var(--text);margin-bottom:24px;font-family:'Fraunces',serif}
+  .route-view article p{color:var(--muted);font-size:17.5px;margin-bottom:22px}
+  .route-view article h2{font-size:clamp(24px,3.4vw,32px);margin:42px 0 16px}
+  .route-view article h3{font-size:20px;margin:30px 0 12px;color:var(--text)}
+  .route-view article strong{color:var(--text)}
+  .route-view article ol{margin:0 0 22px;padding-left:0;list-style:none;counter-reset:step}
+  .route-view article ol li{position:relative;padding:14px 16px 14px 58px;margin-bottom:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:16.5px;list-style:none}
+  .route-view article ol li::before{counter-increment:step;content:counter(step);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:8px;background:rgba(242,177,52,.14);color:var(--amber-soft);font-family:'Fraunces',serif;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .route-view article ul{margin:0 0 22px;padding-left:4px;list-style:none}
+  .route-view article ul li{position:relative;padding-left:26px;margin-bottom:10px;color:var(--muted);font-size:17px;list-style:none}
+  .route-view article ul li::before{content:'';position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+  .route-view blockquote{border-left:3px solid var(--amber);padding:6px 0 6px 22px;margin:28px 0;font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--text)}
+  .route-view .callout{background:linear-gradient(165deg,var(--surface),var(--bg-2));border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin:30px 0}
+  .route-view .callout h3{margin-top:0}
+  .route-view .mid-illustration{margin:34px 0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+  .route-view .mid-illustration svg{display:block;width:100%;height:auto}
+  .route-view .cta{background:linear-gradient(180deg,transparent,rgba(242,177,52,.05));border:1px solid var(--line);border-radius:24px;padding:44px 32px;text-align:center;margin:50px 0 10px}
+  .route-view .cta h2{font-size:clamp(24px,4vw,34px);margin:0 0 10px}
+  .route-view .cta p{color:var(--muted);margin-bottom:24px}
+  .route-view .hub-hero{padding:56px 0 20px}
+  .route-view .posts{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;padding:14px 0 40px}
+  @media(max-width:680px){.route-view .posts{grid-template-columns:1fr}}
+  .route-view .post-card{background:linear-gradient(165deg,var(--surface),var(--bg-2));border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+  .route-view .post-card:hover{transform:translateY(-5px);border-color:rgba(242,177,52,.4)}
+  .route-view .post-card .thumb{width:100%;height:160px;overflow:hidden;border-bottom:1px solid var(--line)}
+  .route-view .post-card .thumb svg{width:100%;height:100%;display:block}
+  .route-view .post-card .pc-body{padding:22px}
+  .route-view .post-card .cat{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-soft);margin-bottom:10px;display:block}
+  .route-view .post-card h3{font-size:21px;margin-bottom:10px}
+  .route-view .post-card p{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+  .route-view .post-card .meta{font-size:13px;color:var(--muted-2);display:flex;align-items:center;gap:8px}
+  .route-view .mini-avatar{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#1a1306;font-size:11px;background:linear-gradient(135deg,var(--amber),var(--amber-deep))}
+  .route-view .legal-page{padding:46px 0 20px}
+  .route-view .legal-page h1{font-size:clamp(30px,5vw,42px);margin:24px 0 4px}
+  .route-view .updated{color:var(--muted-2);font-size:14px;margin-bottom:34px;margin-top:6px}
+  .route-view .legal-page h2{font-size:24px;color:var(--amber-soft);margin:34px 0 12px;font-family:'Fraunces',serif}
+  .route-view .legal-page p,.route-view .legal-page li{color:var(--muted);font-size:16.5px;margin-bottom:14px}
+  .route-view .legal-page ul{padding-left:22px;margin-bottom:14px}
+  .route-view .legal-page a{color:var(--amber-soft)}
+  .route-view .note{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:22px 0;font-size:14.5px}
+  .route-view .page-foot{border-top:1px solid var(--line);margin-top:50px;padding:24px 0 40px;color:var(--muted-2);font-size:14px}
+  .route-view .page-foot a{color:var(--muted)}.route-view .page-foot a:hover{color:var(--amber-soft)}
 </style>
+
+<!-- ============================================================= -->
+<!-- ANALYTICS — replace the two placeholder IDs below, then ship  -->
+<!-- ============================================================= -->
+<!-- Google Analytics 4: replace G-XXXXXXXXXX with your Measurement ID -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+<!-- Meta Pixel: replace YOUR_PIXEL_ID with your Pixel ID -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', 'YOUR_PIXEL_ID');
+  fbq('track', 'PageView');
+</script>
 </head>
 <body>
 
@@ -297,11 +420,13 @@
       <a href="#sleep">Sleep Mode</a>
       <a href="#detective">Detective</a>
       <a href="#how">How it works</a>
+      <a href="#blog">Blog</a>
     </div>
     <a href="#get" class="btn btn-primary">Get the app</a>
   </nav>
 </header>
 
+<div id="view-home">
 <main>
   <!-- HERO -->
   <section class="hero wrap">
@@ -310,11 +435,11 @@
     <h1>Turn your screen time into <span class="amber">sleep time</span>.</h1>
     <p class="lead">Reverie lulls you to sleep with immersive bedtime stories, guided meditation and mysteries you can solve — all listened to hands-free, eyes closed, screen down.</p>
     <div class="stores" id="get">
-      <a class="store-badge" href="#" aria-label="Download on the App Store">
+      <a class="store-badge js-store" data-store="ios" href="https://apps.apple.com/app/id0000000000" aria-label="Download on the App Store">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="#f5ecdd"><path d="M16.5 1.6c.1 1-.3 2-.9 2.8-.7.8-1.7 1.4-2.7 1.3-.1-1 .4-2 .9-2.6.7-.8 1.8-1.4 2.7-1.5Zm2.6 16.2c-.5 1.1-.7 1.6-1.3 2.6-.9 1.4-2.1 3.1-3.6 3.1-1.3 0-1.7-.9-3.5-.9s-2.2.8-3.5.9c-1.5 0-2.6-1.5-3.5-2.9-2.5-3.9-2.7-8.4-1.2-10.8 1-1.7 2.7-2.7 4.3-2.7 1.6 0 2.6 1 3.9 1 1.3 0 2-1 3.9-1 1.4 0 2.9.8 3.9 2.1-3.4 1.9-2.9 6.8.6 8.6Z"/></svg>
         <span><small>Download on the</small><strong>App Store</strong></span>
       </a>
-      <a class="store-badge" href="#" aria-label="Get it on Google Play">
+      <a class="store-badge js-store" data-store="android" href="https://play.google.com/store/apps/details?id=YOUR.PACKAGE.NAME" aria-label="Get it on Google Play">
         <svg width="24" height="24" viewBox="0 0 24 24"><path d="M3.6 2.3 13 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Z" fill="#f2b134"/><path d="M16.8 8.6 5.2 2.1 14 11l2.8-2.4Z" fill="#f5ecdd"/><path d="M16.8 15.4 14 13l-8.8 8.9 11.6-6.5Z" fill="#f6c66b"/><path d="m20.4 10.8-3.6-2-3 2.2 3 2.6 3.6-2c.7-.4.7-1.4 0-1.8Z" fill="#c8861f"/></svg>
         <span><small>Get it on</small><strong>Google Play</strong></span>
       </a>
@@ -427,6 +552,13 @@
         <span class="soon-tag">✦ Coming soon</span>
         <h2>Become the detective.</h2>
         <p>Our premium experience hands you a real case file and a one-on-one interactive agent. Question suspects, follow leads and crack a mysterious case — entirely by voice, with the screen down. It's the most immersive way yet to switch off your day and switch on your imagination.</p>
+        <form class="waitlist" id="waitlistForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+          <div class="wl-row">
+            <input type="email" name="email" id="wlEmail" required placeholder="your@email.com" aria-label="Email address" />
+            <button type="submit" class="btn btn-primary">Join the waitlist</button>
+          </div>
+          <p class="wl-note" id="wlNote">Be first to crack a case when Detective launches. No spam — just one launch email.</p>
+        </form>
       </div>
       <div class="case-file">
         <span class="stamp">CONFIDENTIAL</span>
@@ -452,6 +584,171 @@
     </div>
   </section>
 
+  <!-- BLOG -->
+  <section class="sec wrap" id="blog">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The Reverie Journal</span>
+      <h2>Sleep, better understood</h2>
+      <p>Techniques, rituals and bedtime stories to help you drift off — written by our team.</p>
+    </div>
+    <div class="blog-cards">
+      <a class="blog-card reveal" href="#/post/military"><div class="bt"><svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A figure resting in a canoe on a calm moonlit lake">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#1d1812"/><stop offset="1" stop-color="#0e0b08"/></linearGradient>
+<radialGradient id="moon" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#fbe6b4"/><stop offset="60%" stop-color="#f2b134"/><stop offset="100%" stop-color="#c8861f"/></radialGradient>
+<radialGradient id="moglow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="rgba(242,177,52,.45)"/><stop offset="100%" stop-color="rgba(242,177,52,0)"/></radialGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#241d15"/><stop offset="1" stop-color="#15110c"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2a2016"/><stop offset="1" stop-color="#120e0a"/></linearGradient>
+<radialGradient id="lamp" cx="50%" cy="40%" r="60%">
+<stop offset="0" stop-color="rgba(246,198,107,.5)"/><stop offset="100%" stop-color="rgba(246,198,107,0)"/></radialGradient>
+</defs>
+<rect width="800" height="420" fill="url(#sky)"/>
+<rect width="800" height="250" fill="url(#sky)"/>
+<circle cx="262.6" cy="41.5" r="1.4" fill="#f6e6c2" opacity="0.29"/><circle cx="428.0" cy="89.2" r="0.7" fill="#f6e6c2" opacity="0.55"/><circle cx="39.2" cy="104.3" r="0.7" fill="#f6e6c2" opacity="0.3"/><circle cx="341.1" cy="191.6" r="0.7" fill="#f6e6c2" opacity="0.38"/><circle cx="499.4" cy="218.4" r="1.3" fill="#f6e6c2" opacity="0.49"/><circle cx="771.5" cy="18.3" r="1.6" fill="#f6e6c2" opacity="0.42"/><circle cx="122.5" cy="34.1" r="1.0" fill="#f6e6c2" opacity="0.74"/><circle cx="151.0" cy="137.1" r="1.4" fill="#f6e6c2" opacity="0.47"/><circle cx="437.2" cy="21.9" r="0.7" fill="#f6e6c2" opacity="0.37"/><circle cx="540.7" cy="102.9" r="1.0" fill="#f6e6c2" opacity="0.6"/><circle cx="363.5" cy="74.5" r="1.6" fill="#f6e6c2" opacity="0.67"/><circle cx="200.4" cy="135.5" r="1.2" fill="#f6e6c2" opacity="0.78"/><circle cx="579.0" cy="71.9" r="1.8" fill="#f6e6c2" opacity="0.32"/><circle cx="336.1" cy="176.1" r="0.8" fill="#f6e6c2" opacity="0.54"/><circle cx="40.6" cy="156.3" r="1.5" fill="#f6e6c2" opacity="0.59"/><circle cx="692.9" cy="77.7" r="1.4" fill="#f6e6c2" opacity="0.61"/><circle cx="462.3" cy="109.3" r="1.6" fill="#f6e6c2" opacity="0.82"/><circle cx="379.8" cy="155.4" r="0.7" fill="#f6e6c2" opacity="0.67"/><circle cx="514.8" cy="228.5" r="1.6" fill="#f6e6c2" opacity="0.42"/><circle cx="310.9" cy="156.4" r="0.6" fill="#f6e6c2" opacity="0.53"/><circle cx="141.1" cy="34.0" r="0.7" fill="#f6e6c2" opacity="0.71"/><circle cx="110.9" cy="63.0" r="1.1" fill="#f6e6c2" opacity="0.77"/><circle cx="72.9" cy="107.7" r="1.3" fill="#f6e6c2" opacity="0.78"/><circle cx="649.0" cy="199.8" r="0.9" fill="#f6e6c2" opacity="0.5"/><circle cx="289.8" cy="204.3" r="1.7" fill="#f6e6c2" opacity="0.34"/><circle cx="147.4" cy="59.5" r="0.9" fill="#f6e6c2" opacity="0.54"/><circle cx="469.5" cy="66.3" r="0.6" fill="#f6e6c2" opacity="0.5"/><circle cx="298.0" cy="133.7" r="1.7" fill="#f6e6c2" opacity="0.66"/><circle cx="412.1" cy="145.1" r="1.4" fill="#f6e6c2" opacity="0.28"/><circle cx="711.6" cy="181.2" r="1.6" fill="#f6e6c2" opacity="0.73"/><circle cx="316.1" cy="96.6" r="0.7" fill="#f6e6c2" opacity="0.63"/><circle cx="58.6" cy="23.0" r="0.9" fill="#f6e6c2" opacity="0.35"/><circle cx="275.2" cy="19.7" r="0.6" fill="#f6e6c2" opacity="0.34"/><circle cx="89.1" cy="88.7" r="0.6" fill="#f6e6c2" opacity="0.77"/><circle cx="489.0" cy="41.0" r="0.9" fill="#f6e6c2" opacity="0.46"/><circle cx="294.0" cy="35.3" r="1.6" fill="#f6e6c2" opacity="0.85"/><circle cx="373.5" cy="115.4" r="0.7" fill="#f6e6c2" opacity="0.31"/><circle cx="277.3" cy="66.8" r="1.6" fill="#f6e6c2" opacity="0.35"/><circle cx="28.0" cy="219.1" r="1.2" fill="#f6e6c2" opacity="0.34"/><circle cx="433.7" cy="14.0" r="1.2" fill="#f6e6c2" opacity="0.84"/><circle cx="683.4" cy="162.6" r="0.9" fill="#f6e6c2" opacity="0.47"/><circle cx="140.3" cy="179.4" r="1.2" fill="#f6e6c2" opacity="0.72"/><circle cx="267.1" cy="57.5" r="1.6" fill="#f6e6c2" opacity="0.84"/><circle cx="675.1" cy="186.9" r="1.6" fill="#f6e6c2" opacity="0.69"/><circle cx="186.9" cy="122.9" r="1.0" fill="#f6e6c2" opacity="0.27"/><circle cx="31.8" cy="70.0" r="0.9" fill="#f6e6c2" opacity="0.67"/><circle cx="756.1" cy="107.3" r="1.7" fill="#f6e6c2" opacity="0.84"/><circle cx="754.9" cy="88.9" r="0.9" fill="#f6e6c2" opacity="0.39"/><circle cx="163.4" cy="53.4" r="1.3" fill="#f6e6c2" opacity="0.79"/><circle cx="665.5" cy="114.4" r="1.4" fill="#f6e6c2" opacity="0.73"/><circle cx="76.1" cy="154.7" r="1.7" fill="#f6e6c2" opacity="0.72"/><circle cx="595.1" cy="114.1" r="0.8" fill="#f6e6c2" opacity="0.72"/><circle cx="269.4" cy="185.8" r="1.8" fill="#f6e6c2" opacity="0.49"/><circle cx="323.1" cy="218.2" r="1.5" fill="#f6e6c2" opacity="0.35"/><circle cx="109.1" cy="41.6" r="1.7" fill="#f6e6c2" opacity="0.73"/><circle cx="124.0" cy="191.5" r="1.8" fill="#f6e6c2" opacity="0.64"/><circle cx="283.3" cy="129.8" r="0.8" fill="#f6e6c2" opacity="0.26"/><circle cx="767.3" cy="152.2" r="1.2" fill="#f6e6c2" opacity="0.81"/><circle cx="348.4" cy="201.5" r="1.6" fill="#f6e6c2" opacity="0.38"/><circle cx="206.4" cy="73.0" r="0.9" fill="#f6e6c2" opacity="0.6"/>
+<circle cx="610" cy="95" r="120" fill="url(#moglow)"/>
+<circle cx="610" cy="95" r="46" fill="url(#moon)"/>
+1d1812" opacity="0.55"/>#1d1812" opacity="0.55"/>
+<!-- distant hills -->
+<path d="M0 250 Q160 205 330 240 T800 232 V250 Z" fill="#1a140e"/>
+<path d="M0 252 Q220 222 470 248 T800 244 V252 Z" fill="#15100b"/>
+<!-- water -->
+<rect y="250" width="800" height="170" fill="url(#water)"/>
+<!-- moon reflection -->
+<g opacity="0.5">
+<rect x="600" y="262" width="20" height="6" rx="3" fill="#f2b134"/>
+<rect x="596" y="280" width="28" height="5" rx="2.5" fill="#f2b134" opacity=".8"/>
+<rect x="600" y="300" width="20" height="5" rx="2.5" fill="#f2b134" opacity=".6"/>
+<rect x="595" y="322" width="30" height="4" rx="2" fill="#f2b134" opacity=".4"/>
+</g>
+<!-- ripples -->
+<g stroke="#f6c66b" stroke-width="1.2" fill="none" opacity=".22">
+<path d="M70 300 q40 -8 80 0 t80 0"/>
+<path d="M120 340 q50 -9 100 0 t100 0"/>
+<path d="M430 318 q45 -8 90 0 t90 0"/>
+</g>
+<!-- canoe -->
+<g transform="translate(250 312)">
+<path d="M-150 18 q150 46 300 0 q-30 26 -150 26 q-120 0 -150 -26 Z" fill="#0c0a08"/>
+<path d="M-150 18 q150 40 300 0" fill="none" stroke="#3a2e20" stroke-width="3"/>
+<!-- reclining figure -->
+<path d="M-95 16 q10 -16 34 -14 l120 2 q26 0 30 12 q-92 18 -184 0 Z" fill="#1c150f"/>
+<circle cx="80" cy="6" r="11" fill="#241b12"/>
+</g>
+</svg></div><div class="bb"><span class="bc">Sleep technique</span><h3>The Military Sleep Method</h3><p>The two-minute routine built to help WWII pilots fall asleep anywhere.</p><div class="bm">Shubham Aditya · Jun 12</div></div></a>
+      <a class="blog-card reveal" href="#/post/yoga"><div class="bt"><svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A person lying in deep relaxation with breathing rings and glowing points along the body">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#1d1812"/><stop offset="1" stop-color="#0e0b08"/></linearGradient>
+<radialGradient id="moon" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#fbe6b4"/><stop offset="60%" stop-color="#f2b134"/><stop offset="100%" stop-color="#c8861f"/></radialGradient>
+<radialGradient id="moglow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="rgba(242,177,52,.45)"/><stop offset="100%" stop-color="rgba(242,177,52,0)"/></radialGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#241d15"/><stop offset="1" stop-color="#15110c"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2a2016"/><stop offset="1" stop-color="#120e0a"/></linearGradient>
+<radialGradient id="lamp" cx="50%" cy="40%" r="60%">
+<stop offset="0" stop-color="rgba(246,198,107,.5)"/><stop offset="100%" stop-color="rgba(246,198,107,0)"/></radialGradient>
+</defs>
+<rect width="800" height="420" fill="url(#sky)"/>
+<circle cx="212.3" cy="113.6" r="0.8" fill="#f6e6c2" opacity="0.8"/><circle cx="286.0" cy="123.5" r="1.3" fill="#f6e6c2" opacity="0.79"/><circle cx="338.1" cy="239.3" r="1.2" fill="#f6e6c2" opacity="0.57"/><circle cx="418.3" cy="12.7" r="1.1" fill="#f6e6c2" opacity="0.36"/><circle cx="13.1" cy="209.4" r="0.8" fill="#f6e6c2" opacity="0.53"/><circle cx="575.7" cy="148.2" r="1.0" fill="#f6e6c2" opacity="0.56"/><circle cx="443.2" cy="205.6" r="0.7" fill="#f6e6c2" opacity="0.59"/><circle cx="203.8" cy="77.8" r="1.5" fill="#f6e6c2" opacity="0.55"/><circle cx="448.1" cy="199.5" r="1.7" fill="#f6e6c2" opacity="0.52"/><circle cx="487.8" cy="135.4" r="1.2" fill="#f6e6c2" opacity="0.67"/><circle cx="362.8" cy="142.4" r="1.2" fill="#f6e6c2" opacity="0.81"/><circle cx="555.4" cy="228.9" r="1.7" fill="#f6e6c2" opacity="0.41"/><circle cx="446.4" cy="245.7" r="1.6" fill="#f6e6c2" opacity="0.33"/><circle cx="104.9" cy="119.4" r="0.7" fill="#f6e6c2" opacity="0.39"/><circle cx="67.0" cy="176.7" r="1.5" fill="#f6e6c2" opacity="0.79"/><circle cx="130.5" cy="188.5" r="1.4" fill="#f6e6c2" opacity="0.34"/><circle cx="698.6" cy="251.8" r="0.9" fill="#f6e6c2" opacity="0.82"/><circle cx="320.6" cy="130.8" r="1.8" fill="#f6e6c2" opacity="0.75"/><circle cx="135.9" cy="116.7" r="1.2" fill="#f6e6c2" opacity="0.45"/><circle cx="162.7" cy="88.3" r="1.5" fill="#f6e6c2" opacity="0.26"/><circle cx="442.2" cy="119.0" r="0.6" fill="#f6e6c2" opacity="0.45"/><circle cx="496.7" cy="137.1" r="0.7" fill="#f6e6c2" opacity="0.84"/><circle cx="624.9" cy="252.9" r="0.7" fill="#f6e6c2" opacity="0.41"/><circle cx="40.9" cy="204.3" r="0.9" fill="#f6e6c2" opacity="0.33"/><circle cx="339.4" cy="237.7" r="1.6" fill="#f6e6c2" opacity="0.41"/><circle cx="126.5" cy="239.6" r="1.3" fill="#f6e6c2" opacity="0.67"/><circle cx="79.8" cy="22.5" r="1.4" fill="#f6e6c2" opacity="0.51"/><circle cx="66.5" cy="244.5" r="1.4" fill="#f6e6c2" opacity="0.73"/><circle cx="75.3" cy="223.8" r="0.7" fill="#f6e6c2" opacity="0.77"/><circle cx="363.9" cy="93.5" r="1.3" fill="#f6e6c2" opacity="0.81"/><circle cx="218.9" cy="40.6" r="1.2" fill="#f6e6c2" opacity="0.39"/><circle cx="95.4" cy="48.7" r="0.7" fill="#f6e6c2" opacity="0.37"/><circle cx="253.4" cy="84.9" r="1.5" fill="#f6e6c2" opacity="0.42"/><circle cx="400.1" cy="52.8" r="1.0" fill="#f6e6c2" opacity="0.26"/><circle cx="205.4" cy="11.9" r="1.5" fill="#f6e6c2" opacity="0.58"/><circle cx="157.8" cy="127.6" r="1.7" fill="#f6e6c2" opacity="0.31"/><circle cx="648.8" cy="116.9" r="1.2" fill="#f6e6c2" opacity="0.75"/><circle cx="316.6" cy="135.7" r="1.4" fill="#f6e6c2" opacity="0.84"/><circle cx="277.3" cy="217.7" r="1.4" fill="#f6e6c2" opacity="0.63"/><circle cx="325.7" cy="95.6" r="0.7" fill="#f6e6c2" opacity="0.33"/><circle cx="65.2" cy="194.7" r="0.9" fill="#f6e6c2" opacity="0.35"/><circle cx="75.9" cy="220.0" r="1.6" fill="#f6e6c2" opacity="0.65"/><circle cx="229.9" cy="69.0" r="1.0" fill="#f6e6c2" opacity="0.53"/><circle cx="132.9" cy="120.3" r="0.9" fill="#f6e6c2" opacity="0.83"/><circle cx="768.6" cy="145.9" r="0.9" fill="#f6e6c2" opacity="0.83"/><circle cx="251.4" cy="97.9" r="0.6" fill="#f6e6c2" opacity="0.48"/><circle cx="380.2" cy="134.7" r="0.8" fill="#f6e6c2" opacity="0.55"/><circle cx="13.9" cy="74.6" r="0.7" fill="#f6e6c2" opacity="0.49"/><circle cx="42.5" cy="13.7" r="1.0" fill="#f6e6c2" opacity="0.39"/><circle cx="466.8" cy="141.4" r="1.5" fill="#f6e6c2" opacity="0.64"/>
+<circle cx="160" cy="110" r="120" fill="url(#moglow)"/>
+<circle cx="160" cy="110" r="40" fill="url(#moon)"/>
+<circle cx="172" cy="100" r="7" fill="#e8c97e" opacity=".35"/><circle cx="148" cy="122" r="4" fill="#e8c97e" opacity=".3"/>
+<!-- breathing rings centered on the body -->
+<g fill="none" stroke="#f2b134">
+<circle cx="430" cy="300" r="60" opacity=".30"/>
+<circle cx="430" cy="300" r="110" opacity=".18"/>
+<circle cx="430" cy="300" r="165" opacity=".10"/>
+</g>
+<!-- ground line -->
+<rect y="346" width="800" height="74" fill="#15110b"/>
+<line x1="0" y1="346" x2="800" y2="346" stroke="#2a2016" stroke-width="2"/>
+<!-- reclining figure silhouette -->
+<g fill="#0f0b07">
+<path d="M170 346 q10 -22 40 -22 l360 0 q70 0 92 18 q14 12 -2 14 l-486 0 q-12 0 -4 -10 Z"/>
+</g>
+<g fill="#1b140d">
+<!-- head -->
+<circle cx="600" cy="320" r="20"/>
+<!-- chest mound -->
+<path d="M380 346 q40 -34 96 -30 q40 4 70 14 q-90 22 -166 16 Z"/>
+</g>
+<!-- glowing body-scan points (rotation of consciousness) -->
+<g>
+<circle cx="600" cy="320" r="5.5" fill="#f6c66b"/>
+<circle cx="540" cy="332" r="4.5" fill="#f2b134" opacity=".9"/>
+<circle cx="470" cy="330" r="6" fill="#f6e6c2"/>
+<circle cx="400" cy="336" r="4.5" fill="#f2b134" opacity=".85"/>
+<circle cx="320" cy="338" r="4" fill="#f6c66b" opacity=".8"/>
+<circle cx="240" cy="340" r="4" fill="#f2b134" opacity=".7"/>
+</g>
+</svg></div><div class="bb"><span class="bc">Meditation</span><h3>Yoga Nidra, the &lsquo;yogic sleep&rsquo;</h3><p>A guided practice that reaches deep rest while you stay softly aware.</p><div class="bm">Shivam Uttra · Jun 12</div></div></a>
+      <a class="blog-card reveal" href="#/post/grandmother"><div class="bt"><svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A grandmother reading a glowing storybook to a child by lamplight">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#1d1812"/><stop offset="1" stop-color="#0e0b08"/></linearGradient>
+<radialGradient id="moon" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#fbe6b4"/><stop offset="60%" stop-color="#f2b134"/><stop offset="100%" stop-color="#c8861f"/></radialGradient>
+<radialGradient id="moglow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="rgba(242,177,52,.45)"/><stop offset="100%" stop-color="rgba(242,177,52,0)"/></radialGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#241d15"/><stop offset="1" stop-color="#15110c"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2a2016"/><stop offset="1" stop-color="#120e0a"/></linearGradient>
+<radialGradient id="lamp" cx="50%" cy="40%" r="60%">
+<stop offset="0" stop-color="rgba(246,198,107,.5)"/><stop offset="100%" stop-color="rgba(246,198,107,0)"/></radialGradient>
+</defs>
+<rect width="800" height="420" fill="url(#warm)"/>
+<!-- window with night sky -->
+<rect x="40" y="40" width="180" height="150" rx="8" fill="#11100c"/>
+<rect x="40" y="40" width="180" height="150" rx="8" fill="none" stroke="#3a2e20" stroke-width="4"/>
+<line x1="130" y1="40" x2="130" y2="190" stroke="#3a2e20" stroke-width="3"/>
+<line x1="40" y1="115" x2="220" y2="115" stroke="#3a2e20" stroke-width="3"/>
+<g><circle cx="146.0" cy="159.2" r="1.1" fill="#f6e6c2" opacity="0.45"/><circle cx="197.1" cy="33.7" r="1.5" fill="#f6e6c2" opacity="0.64"/><circle cx="18.3" cy="151.7" r="1.7" fill="#f6e6c2" opacity="0.63"/><circle cx="149.4" cy="147.7" r="0.8" fill="#f6e6c2" opacity="0.56"/><circle cx="105.8" cy="151.6" r="1.6" fill="#f6e6c2" opacity="0.75"/><circle cx="121.0" cy="161.6" r="1.4" fill="#f6e6c2" opacity="0.67"/><circle cx="53.7" cy="13.4" r="0.8" fill="#f6e6c2" opacity="0.47"/><circle cx="29.9" cy="151.8" r="1.3" fill="#f6e6c2" opacity="0.63"/><circle cx="129.0" cy="125.1" r="1.2" fill="#f6e6c2" opacity="0.25"/><circle cx="161.6" cy="136.7" r="1.2" fill="#f6e6c2" opacity="0.57"/><circle cx="135.3" cy="19.4" r="1.5" fill="#f6e6c2" opacity="0.4"/><circle cx="24.1" cy="53.7" r="1.5" fill="#f6e6c2" opacity="0.37"/><circle cx="150.6" cy="175.8" r="1.2" fill="#f6e6c2" opacity="0.48"/><circle cx="101.0" cy="125.6" r="1.5" fill="#f6e6c2" opacity="0.62"/><circle cx="132.1" cy="21.3" r="0.8" fill="#f6e6c2" opacity="0.4"/><circle cx="151.2" cy="60.4" r="1.3" fill="#f6e6c2" opacity="0.26"/></g>
+<circle cx="180" cy="78" r="16" fill="url(#moon)"/>
+<!-- lamp glow -->
+<ellipse cx="560" cy="150" rx="190" ry="170" fill="url(#lamp)"/>
+<!-- floor -->
+<rect y="346" width="800" height="74" fill="#171109"/>
+<line x1="0" y1="346" x2="800" y2="346" stroke="#2c2014" stroke-width="2"/>
+<!-- lamp -->
+<g>
+<rect x="690" y="120" width="6" height="226" fill="#2c2014"/>
+<path d="M660 120 h66 l-12 -34 h-42 Z" fill="#c8861f"/>
+<path d="M660 120 h66 l-12 -34 h-42 Z" fill="#f6c66b" opacity=".5"/>
+<rect x="668" y="346" width="50" height="8" rx="3" fill="#2c2014"/>
+</g>
+<!-- grandmother (left, larger) -->
+<g fill="#0f0b07">
+<path d="M360 346 q-6 -118 70 -150 q70 -28 96 26 q22 44 18 124 Z"/>
+<circle cx="452" cy="172" r="34"/>
+<!-- hair bun -->
+<circle cx="452" cy="150" r="16" fill="#1c150f"/>
+</g>
+<!-- child (right, smaller, leaning in) -->
+<g fill="#140f09">
+<path d="M548 346 q-8 -70 44 -86 q46 -12 58 28 q10 34 6 58 Z"/>
+<circle cx="590" cy="240" r="24"/>
+</g>
+<!-- glowing open book between them -->
+<g transform="translate(500 286)">
+<path d="M0 0 q-46 -20 -86 -6 l0 56 q40 -14 86 6 Z" fill="#2a2016"/>
+<path d="M0 0 q46 -20 86 -6 l0 56 q-40 -14 -86 6 Z" fill="#241d15"/>
+<path d="M0 0 q-46 -20 -86 -6" fill="none" stroke="#f6c66b" stroke-width="2" opacity=".7"/>
+<path d="M0 0 q46 -20 86 -6" fill="none" stroke="#f6c66b" stroke-width="2" opacity=".7"/>
+<ellipse cx="0" cy="6" rx="60" ry="26" fill="url(#lamp)" opacity=".9"/>
+</g>
+</svg></div><div class="bb"><span class="bc">Sleep &amp; family</span><h3>A grandmother&rsquo;s bedtime story</h3><p>The oldest sleep ritual we have — and the quiet work it does for a child.</p><div class="bm">Kanishka Joshi · Jun 12</div></div></a>
+    </div>
+    <div style="text-align:center;margin-top:36px"><a href="#/journal" class="btn btn-ghost">Read the journal &rarr;</a></div>
+  </section>
+
   <!-- FINAL CTA -->
   <section class="sec wrap">
     <div class="final reveal">
@@ -459,11 +756,11 @@
       <h2>Your best night's sleep starts tonight.</h2>
       <p>Download Reverie free on iPhone and Android.</p>
       <div class="stores">
-        <a class="store-badge" href="#" aria-label="Download on the App Store">
+        <a class="store-badge js-store" data-store="ios" href="https://apps.apple.com/app/id0000000000" aria-label="Download on the App Store">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="#f5ecdd"><path d="M16.5 1.6c.1 1-.3 2-.9 2.8-.7.8-1.7 1.4-2.7 1.3-.1-1 .4-2 .9-2.6.7-.8 1.8-1.4 2.7-1.5Zm2.6 16.2c-.5 1.1-.7 1.6-1.3 2.6-.9 1.4-2.1 3.1-3.6 3.1-1.3 0-1.7-.9-3.5-.9s-2.2.8-3.5.9c-1.5 0-2.6-1.5-3.5-2.9-2.5-3.9-2.7-8.4-1.2-10.8 1-1.7 2.7-2.7 4.3-2.7 1.6 0 2.6 1 3.9 1 1.3 0 2-1 3.9-1 1.4 0 2.9.8 3.9 2.1-3.4 1.9-2.9 6.8.6 8.6Z"/></svg>
           <span><small>Download on the</small><strong>App Store</strong></span>
         </a>
-        <a class="store-badge" href="#" aria-label="Get it on Google Play">
+        <a class="store-badge js-store" data-store="android" href="https://play.google.com/store/apps/details?id=YOUR.PACKAGE.NAME" aria-label="Get it on Google Play">
           <svg width="24" height="24" viewBox="0 0 24 24"><path d="M3.6 2.3 13 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Z" fill="#f2b134"/><path d="M16.8 8.6 5.2 2.1 14 11l2.8-2.4Z" fill="#f5ecdd"/><path d="M16.8 15.4 14 13l-8.8 8.9 11.6-6.5Z" fill="#f6c66b"/><path d="m20.4 10.8-3.6-2-3 2.2 3 2.6 3.6-2c.7-.4.7-1.4 0-1.8Z" fill="#c8861f"/></svg>
           <span><small>Get it on</small><strong>Google Play</strong></span>
         </a>
@@ -481,11 +778,29 @@
           Reverie
         </div>
         <p style="font-size:14px;color:var(--muted)">Bedtime stories &amp; sleep relaxation, made for resting your eyes — not straining them.</p>
+        <!-- SOCIAL LINKS: replace each href="#" with your real profile URL -->
+        <div class="socials">
+          <a href="#" data-social="instagram" aria-label="Reverie on Instagram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" data-social="youtube" aria-label="Reverie on YouTube" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"/></svg>
+          </a>
+          <a href="#" data-social="tiktok" aria-label="Reverie on TikTok" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.1 1.5 3.5 3.5 3.7v2.5c-1.3.1-2.5-.3-3.5-1v5.6a5.4 5.4 0 1 1-5.4-5.4c.3 0 .6 0 .9.1v2.6a2.8 2.8 0 1 0 1.9 2.7V3h2.6Z"/></svg>
+          </a>
+          <a href="#" data-social="x" aria-label="Reverie on X" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-6.6 7.5L21.8 21h-6l-4.7-6.1L5.7 21H2.6l7-8L2.2 3h6.1l4.2 5.6L17.5 3Zm-1 16h1.7L7.6 4.8H5.8L16.5 19Z"/></svg>
+          </a>
+          <a href="#" data-social="facebook" aria-label="Reverie on Facebook" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.9.3-1.4 1.5-1.4H17V2.7C16.4 2.6 15.4 2.5 14.3 2.5c-2.5 0-4.1 1.5-4.1 4.2V9H7.5v3.2h2.7V21h3.3v-8.8h2.6L17 9h-3Z"/></svg>
+          </a>
+        </div>
       </div>
       <div class="foot-links">
-        <div class="foot-col"><h5>Product</h5><a href="#stories">Story catalogue</a><a href="#sleep">Sleep Mode</a><a href="#detective">Detective (soon)</a><a href="#get">Download</a></div>
+        <div class="foot-col"><h5>Product</h5><a href="#stories">Story catalogue</a><a href="#sleep">Sleep Mode</a><a href="#detective">Detective (soon)</a><a href="#/journal">Journal</a><a href="#get">Download</a></div>
         <div class="foot-col"><h5>Company</h5><a href="#">About</a><a href="#">Blog</a><a href="#">Careers</a><a href="#">Contact</a></div>
-        <div class="foot-col"><h5>Legal</h5><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+        <div class="foot-col"><h5>Legal</h5><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/privacy">Cookies</a></div>
       </div>
     </div>
     <div class="foot-bottom">
@@ -495,6 +810,653 @@
   </div>
 </footer>
 
+</div><!-- /view-home -->
+<section class="route-view" id="view-privacy"><div class="pwrap legal-page">
+
+<h1>Privacy Policy</h1>
+<p class="updated">Last updated: 12 June 2026</p>
+
+<div class="note"><strong>Note for the Reverie team:</strong> This is a working template that covers the disclosures the App Store and Google Play require. Replace every <strong>[bracketed]</strong> item and have it reviewed by a lawyer before you rely on it. Keep it consistent with your App Store "Privacy Nutrition Label" and Play "Data safety" form.</div>
+
+<p>This Privacy Policy explains how <strong>[Legal Company Name]</strong> ("Reverie", "we", "us") collects, uses, and protects your information when you use the Reverie mobile app and reverieapp.in (the "Service").</p>
+
+<h2>1. Information we collect</h2>
+<ul>
+<li><strong>Account info</strong> — if you create an account: email address and display name.</li>
+<li><strong>Usage data</strong> — stories played, listening time, Sleep Mode usage, and in-app interactions, used to improve the Service.</li>
+<li><strong>Device & technical data</strong> — device type, OS version, app version, and a non-personal advertising/analytics identifier.</li>
+<li><strong>Voice input</strong> — if you use voice features, audio is processed to respond to your commands. <strong>[State whether audio is processed on-device or sent to a server, and whether it is stored. If sent to a third party (e.g., a speech provider), name them.]</strong></li>
+<li><strong>Waitlist & marketing</strong> — the email you submit for the Detective waitlist or newsletters.</li>
+</ul>
+
+<h2>2. How we use your information</h2>
+<p>To operate and improve the Service, personalise story recommendations, process payments for premium features, respond to support requests, send launch and product updates you opt into, and measure marketing performance.</p>
+
+<h2>3. Analytics & advertising</h2>
+<p>We use <strong>[Google Analytics 4]</strong> and <strong>[Meta Pixel]</strong> on our website, and <strong>[your mobile analytics/attribution tool, e.g. Firebase / AppsFlyer]</strong> in the app, to understand how people find and use Reverie. These services may set cookies or device identifiers. See <a href="#cookies">Cookies</a> below.</p>
+
+<h2>4. Sharing</h2>
+<p>We do not sell your personal information. We share data only with service providers who help us run Reverie (hosting, analytics, payment, email) under contract, or when required by law.</p>
+
+<h2>5. Data retention & your rights</h2>
+<p>We keep personal data only as long as needed for the purposes above. Depending on where you live (e.g., GDPR in the EU/UK, DPDP Act in India, CCPA in California), you may have the right to access, correct, delete, or export your data, or withdraw consent. To exercise these rights, contact us at <strong>[privacy@reverieapp.in]</strong>.</p>
+
+<h2>6. Children</h2>
+<p>Reverie is not directed to children under <strong>[13/16 — set per your target markets]</strong>. We do not knowingly collect personal data from children. <strong>[If you target families/kids content, you must comply with COPPA and the Play Families policy — get legal advice.]</strong></p>
+
+<h2 id="cookies">7. Cookies</h2>
+<p>Our website uses cookies for analytics and to remember your preferences. You can disable cookies in your browser settings; some features may not work as a result.</p>
+
+<h2>8. Changes & contact</h2>
+<p>We may update this policy and will revise the "Last updated" date above. Questions? Email <strong>[privacy@reverieapp.in]</strong> or write to <strong>[Company registered address]</strong>.</p>
+
+<footer>© 2026 Reverie · <a href="#/">Home</a> · <a href="#/terms">Terms</a></footer>
+</div></section><section class="route-view" id="view-terms"><div class="pwrap legal-page">
+
+<h1>Terms of Service</h1>
+<p class="updated">Last updated: 12 June 2026</p>
+
+<div class="note"><strong>Note for the Reverie team:</strong> Template only — replace every <strong>[bracketed]</strong> item and have a lawyer review before publishing.</div>
+
+<p>These Terms govern your use of the Reverie app and website operated by <strong>[Legal Company Name]</strong> ("Reverie", "we", "us"). By using Reverie you agree to these Terms.</p>
+
+<h2>1. Your account</h2>
+<p>You're responsible for activity under your account and for keeping your login secure. You must be at least <strong>[13/16/18]</strong> to use Reverie.</p>
+
+<h2>2. The Service</h2>
+<p>Reverie provides audio stories, meditations, and interactive experiences. We may add, change, or remove content and features at any time. Reverie is for relaxation and entertainment and is <strong>not a medical or therapeutic device</strong>.</p>
+
+<h2>3. Subscriptions & purchases</h2>
+<p>Some features (including the Detective tier) are paid. Prices, billing periods, and renewal terms are shown at purchase. Subscriptions auto-renew unless cancelled through your App Store or Google Play account. Refunds are handled per the applicable store's policy.</p>
+
+<h2>4. Intellectual property</h2>
+<p>All stories, audio, branding, and software are owned by Reverie or its licensors. You get a personal, non-transferable, non-commercial licence to use them within the app. You may not copy, redistribute, or create derivative works without permission.</p>
+
+<h2>5. Acceptable use</h2>
+<p>Don't misuse the Service: no reverse-engineering, scraping, reselling, or attempts to disrupt or access it without authorisation.</p>
+
+<h2>6. Disclaimers & liability</h2>
+<p>The Service is provided "as is" without warranties. To the extent permitted by law, Reverie is not liable for indirect or consequential damages. <strong>[Insert jurisdiction-specific liability cap and language with legal counsel.]</strong></p>
+
+<h2>7. Termination</h2>
+<p>We may suspend or terminate access if you breach these Terms. You can stop using Reverie at any time.</p>
+
+<h2>8. Governing law & contact</h2>
+<p>These Terms are governed by the laws of <strong>[India / your jurisdiction]</strong>. Questions? Email <strong>[support@reverieapp.in]</strong>.</p>
+
+<footer>© 2026 Reverie · <a href="#/">Home</a> · <a href="#/privacy">Privacy</a></footer>
+</div></section><section class="route-view" id="view-journal"><div class="pwrap"><section class="hub-hero">
+<span class="eyebrow">The Reverie Journal</span>
+<h1 style="font-size:clamp(34px,6vw,54px);margin-bottom:16px">Sleep, better understood.</h1>
+<p style="color:var(--muted);font-size:18px;max-width:52ch">Techniques, rituals and bedtime stories to help you drift off — written by the people building Reverie.</p>
+</section>
+<section class="posts"><a class="post-card" href="#/post/military">
+<div class="thumb"><svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A figure resting in a canoe on a calm moonlit lake">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#1d1812"/><stop offset="1" stop-color="#0e0b08"/></linearGradient>
+<radialGradient id="moon" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#fbe6b4"/><stop offset="60%" stop-color="#f2b134"/><stop offset="100%" stop-color="#c8861f"/></radialGradient>
+<radialGradient id="moglow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="rgba(242,177,52,.45)"/><stop offset="100%" stop-color="rgba(242,177,52,0)"/></radialGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#241d15"/><stop offset="1" stop-color="#15110c"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2a2016"/><stop offset="1" stop-color="#120e0a"/></linearGradient>
+<radialGradient id="lamp" cx="50%" cy="40%" r="60%">
+<stop offset="0" stop-color="rgba(246,198,107,.5)"/><stop offset="100%" stop-color="rgba(246,198,107,0)"/></radialGradient>
+</defs>
+<rect width="800" height="420" fill="url(#sky)"/>
+<rect width="800" height="250" fill="url(#sky)"/>
+<circle cx="262.6" cy="41.5" r="1.4" fill="#f6e6c2" opacity="0.29"/><circle cx="428.0" cy="89.2" r="0.7" fill="#f6e6c2" opacity="0.55"/><circle cx="39.2" cy="104.3" r="0.7" fill="#f6e6c2" opacity="0.3"/><circle cx="341.1" cy="191.6" r="0.7" fill="#f6e6c2" opacity="0.38"/><circle cx="499.4" cy="218.4" r="1.3" fill="#f6e6c2" opacity="0.49"/><circle cx="771.5" cy="18.3" r="1.6" fill="#f6e6c2" opacity="0.42"/><circle cx="122.5" cy="34.1" r="1.0" fill="#f6e6c2" opacity="0.74"/><circle cx="151.0" cy="137.1" r="1.4" fill="#f6e6c2" opacity="0.47"/><circle cx="437.2" cy="21.9" r="0.7" fill="#f6e6c2" opacity="0.37"/><circle cx="540.7" cy="102.9" r="1.0" fill="#f6e6c2" opacity="0.6"/><circle cx="363.5" cy="74.5" r="1.6" fill="#f6e6c2" opacity="0.67"/><circle cx="200.4" cy="135.5" r="1.2" fill="#f6e6c2" opacity="0.78"/><circle cx="579.0" cy="71.9" r="1.8" fill="#f6e6c2" opacity="0.32"/><circle cx="336.1" cy="176.1" r="0.8" fill="#f6e6c2" opacity="0.54"/><circle cx="40.6" cy="156.3" r="1.5" fill="#f6e6c2" opacity="0.59"/><circle cx="692.9" cy="77.7" r="1.4" fill="#f6e6c2" opacity="0.61"/><circle cx="462.3" cy="109.3" r="1.6" fill="#f6e6c2" opacity="0.82"/><circle cx="379.8" cy="155.4" r="0.7" fill="#f6e6c2" opacity="0.67"/><circle cx="514.8" cy="228.5" r="1.6" fill="#f6e6c2" opacity="0.42"/><circle cx="310.9" cy="156.4" r="0.6" fill="#f6e6c2" opacity="0.53"/><circle cx="141.1" cy="34.0" r="0.7" fill="#f6e6c2" opacity="0.71"/><circle cx="110.9" cy="63.0" r="1.1" fill="#f6e6c2" opacity="0.77"/><circle cx="72.9" cy="107.7" r="1.3" fill="#f6e6c2" opacity="0.78"/><circle cx="649.0" cy="199.8" r="0.9" fill="#f6e6c2" opacity="0.5"/><circle cx="289.8" cy="204.3" r="1.7" fill="#f6e6c2" opacity="0.34"/><circle cx="147.4" cy="59.5" r="0.9" fill="#f6e6c2" opacity="0.54"/><circle cx="469.5" cy="66.3" r="0.6" fill="#f6e6c2" opacity="0.5"/><circle cx="298.0" cy="133.7" r="1.7" fill="#f6e6c2" opacity="0.66"/><circle cx="412.1" cy="145.1" r="1.4" fill="#f6e6c2" opacity="0.28"/><circle cx="711.6" cy="181.2" r="1.6" fill="#f6e6c2" opacity="0.73"/><circle cx="316.1" cy="96.6" r="0.7" fill="#f6e6c2" opacity="0.63"/><circle cx="58.6" cy="23.0" r="0.9" fill="#f6e6c2" opacity="0.35"/><circle cx="275.2" cy="19.7" r="0.6" fill="#f6e6c2" opacity="0.34"/><circle cx="89.1" cy="88.7" r="0.6" fill="#f6e6c2" opacity="0.77"/><circle cx="489.0" cy="41.0" r="0.9" fill="#f6e6c2" opacity="0.46"/><circle cx="294.0" cy="35.3" r="1.6" fill="#f6e6c2" opacity="0.85"/><circle cx="373.5" cy="115.4" r="0.7" fill="#f6e6c2" opacity="0.31"/><circle cx="277.3" cy="66.8" r="1.6" fill="#f6e6c2" opacity="0.35"/><circle cx="28.0" cy="219.1" r="1.2" fill="#f6e6c2" opacity="0.34"/><circle cx="433.7" cy="14.0" r="1.2" fill="#f6e6c2" opacity="0.84"/><circle cx="683.4" cy="162.6" r="0.9" fill="#f6e6c2" opacity="0.47"/><circle cx="140.3" cy="179.4" r="1.2" fill="#f6e6c2" opacity="0.72"/><circle cx="267.1" cy="57.5" r="1.6" fill="#f6e6c2" opacity="0.84"/><circle cx="675.1" cy="186.9" r="1.6" fill="#f6e6c2" opacity="0.69"/><circle cx="186.9" cy="122.9" r="1.0" fill="#f6e6c2" opacity="0.27"/><circle cx="31.8" cy="70.0" r="0.9" fill="#f6e6c2" opacity="0.67"/><circle cx="756.1" cy="107.3" r="1.7" fill="#f6e6c2" opacity="0.84"/><circle cx="754.9" cy="88.9" r="0.9" fill="#f6e6c2" opacity="0.39"/><circle cx="163.4" cy="53.4" r="1.3" fill="#f6e6c2" opacity="0.79"/><circle cx="665.5" cy="114.4" r="1.4" fill="#f6e6c2" opacity="0.73"/><circle cx="76.1" cy="154.7" r="1.7" fill="#f6e6c2" opacity="0.72"/><circle cx="595.1" cy="114.1" r="0.8" fill="#f6e6c2" opacity="0.72"/><circle cx="269.4" cy="185.8" r="1.8" fill="#f6e6c2" opacity="0.49"/><circle cx="323.1" cy="218.2" r="1.5" fill="#f6e6c2" opacity="0.35"/><circle cx="109.1" cy="41.6" r="1.7" fill="#f6e6c2" opacity="0.73"/><circle cx="124.0" cy="191.5" r="1.8" fill="#f6e6c2" opacity="0.64"/><circle cx="283.3" cy="129.8" r="0.8" fill="#f6e6c2" opacity="0.26"/><circle cx="767.3" cy="152.2" r="1.2" fill="#f6e6c2" opacity="0.81"/><circle cx="348.4" cy="201.5" r="1.6" fill="#f6e6c2" opacity="0.38"/><circle cx="206.4" cy="73.0" r="0.9" fill="#f6e6c2" opacity="0.6"/>
+<circle cx="610" cy="95" r="120" fill="url(#moglow)"/>
+<circle cx="610" cy="95" r="46" fill="url(#moon)"/>
+1d1812" opacity="0.55"/>#1d1812" opacity="0.55"/>
+<!-- distant hills -->
+<path d="M0 250 Q160 205 330 240 T800 232 V250 Z" fill="#1a140e"/>
+<path d="M0 252 Q220 222 470 248 T800 244 V252 Z" fill="#15100b"/>
+<!-- water -->
+<rect y="250" width="800" height="170" fill="url(#water)"/>
+<!-- moon reflection -->
+<g opacity="0.5">
+<rect x="600" y="262" width="20" height="6" rx="3" fill="#f2b134"/>
+<rect x="596" y="280" width="28" height="5" rx="2.5" fill="#f2b134" opacity=".8"/>
+<rect x="600" y="300" width="20" height="5" rx="2.5" fill="#f2b134" opacity=".6"/>
+<rect x="595" y="322" width="30" height="4" rx="2" fill="#f2b134" opacity=".4"/>
+</g>
+<!-- ripples -->
+<g stroke="#f6c66b" stroke-width="1.2" fill="none" opacity=".22">
+<path d="M70 300 q40 -8 80 0 t80 0"/>
+<path d="M120 340 q50 -9 100 0 t100 0"/>
+<path d="M430 318 q45 -8 90 0 t90 0"/>
+</g>
+<!-- canoe -->
+<g transform="translate(250 312)">
+<path d="M-150 18 q150 46 300 0 q-30 26 -150 26 q-120 0 -150 -26 Z" fill="#0c0a08"/>
+<path d="M-150 18 q150 40 300 0" fill="none" stroke="#3a2e20" stroke-width="3"/>
+<!-- reclining figure -->
+<path d="M-95 16 q10 -16 34 -14 l120 2 q26 0 30 12 q-92 18 -184 0 Z" fill="#1c150f"/>
+<circle cx="80" cy="6" r="11" fill="#241b12"/>
+</g>
+</svg></div>
+<div class="pc-body"><span class="cat">Sleep technique</span><h3>The Military Sleep Method</h3><p>The two-minute routine built to help WWII pilots fall asleep anywhere — and how to make it work for you.</p>
+<div class="meta"><span class="mini-avatar">SA</span><span>Shubham Aditya</span><span class="dot">·</span><span>Jun 12, 2026</span></div></div></a><a class="post-card" href="#/post/yoga">
+<div class="thumb"><svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A person lying in deep relaxation with breathing rings and glowing points along the body">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#1d1812"/><stop offset="1" stop-color="#0e0b08"/></linearGradient>
+<radialGradient id="moon" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#fbe6b4"/><stop offset="60%" stop-color="#f2b134"/><stop offset="100%" stop-color="#c8861f"/></radialGradient>
+<radialGradient id="moglow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="rgba(242,177,52,.45)"/><stop offset="100%" stop-color="rgba(242,177,52,0)"/></radialGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#241d15"/><stop offset="1" stop-color="#15110c"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2a2016"/><stop offset="1" stop-color="#120e0a"/></linearGradient>
+<radialGradient id="lamp" cx="50%" cy="40%" r="60%">
+<stop offset="0" stop-color="rgba(246,198,107,.5)"/><stop offset="100%" stop-color="rgba(246,198,107,0)"/></radialGradient>
+</defs>
+<rect width="800" height="420" fill="url(#sky)"/>
+<circle cx="212.3" cy="113.6" r="0.8" fill="#f6e6c2" opacity="0.8"/><circle cx="286.0" cy="123.5" r="1.3" fill="#f6e6c2" opacity="0.79"/><circle cx="338.1" cy="239.3" r="1.2" fill="#f6e6c2" opacity="0.57"/><circle cx="418.3" cy="12.7" r="1.1" fill="#f6e6c2" opacity="0.36"/><circle cx="13.1" cy="209.4" r="0.8" fill="#f6e6c2" opacity="0.53"/><circle cx="575.7" cy="148.2" r="1.0" fill="#f6e6c2" opacity="0.56"/><circle cx="443.2" cy="205.6" r="0.7" fill="#f6e6c2" opacity="0.59"/><circle cx="203.8" cy="77.8" r="1.5" fill="#f6e6c2" opacity="0.55"/><circle cx="448.1" cy="199.5" r="1.7" fill="#f6e6c2" opacity="0.52"/><circle cx="487.8" cy="135.4" r="1.2" fill="#f6e6c2" opacity="0.67"/><circle cx="362.8" cy="142.4" r="1.2" fill="#f6e6c2" opacity="0.81"/><circle cx="555.4" cy="228.9" r="1.7" fill="#f6e6c2" opacity="0.41"/><circle cx="446.4" cy="245.7" r="1.6" fill="#f6e6c2" opacity="0.33"/><circle cx="104.9" cy="119.4" r="0.7" fill="#f6e6c2" opacity="0.39"/><circle cx="67.0" cy="176.7" r="1.5" fill="#f6e6c2" opacity="0.79"/><circle cx="130.5" cy="188.5" r="1.4" fill="#f6e6c2" opacity="0.34"/><circle cx="698.6" cy="251.8" r="0.9" fill="#f6e6c2" opacity="0.82"/><circle cx="320.6" cy="130.8" r="1.8" fill="#f6e6c2" opacity="0.75"/><circle cx="135.9" cy="116.7" r="1.2" fill="#f6e6c2" opacity="0.45"/><circle cx="162.7" cy="88.3" r="1.5" fill="#f6e6c2" opacity="0.26"/><circle cx="442.2" cy="119.0" r="0.6" fill="#f6e6c2" opacity="0.45"/><circle cx="496.7" cy="137.1" r="0.7" fill="#f6e6c2" opacity="0.84"/><circle cx="624.9" cy="252.9" r="0.7" fill="#f6e6c2" opacity="0.41"/><circle cx="40.9" cy="204.3" r="0.9" fill="#f6e6c2" opacity="0.33"/><circle cx="339.4" cy="237.7" r="1.6" fill="#f6e6c2" opacity="0.41"/><circle cx="126.5" cy="239.6" r="1.3" fill="#f6e6c2" opacity="0.67"/><circle cx="79.8" cy="22.5" r="1.4" fill="#f6e6c2" opacity="0.51"/><circle cx="66.5" cy="244.5" r="1.4" fill="#f6e6c2" opacity="0.73"/><circle cx="75.3" cy="223.8" r="0.7" fill="#f6e6c2" opacity="0.77"/><circle cx="363.9" cy="93.5" r="1.3" fill="#f6e6c2" opacity="0.81"/><circle cx="218.9" cy="40.6" r="1.2" fill="#f6e6c2" opacity="0.39"/><circle cx="95.4" cy="48.7" r="0.7" fill="#f6e6c2" opacity="0.37"/><circle cx="253.4" cy="84.9" r="1.5" fill="#f6e6c2" opacity="0.42"/><circle cx="400.1" cy="52.8" r="1.0" fill="#f6e6c2" opacity="0.26"/><circle cx="205.4" cy="11.9" r="1.5" fill="#f6e6c2" opacity="0.58"/><circle cx="157.8" cy="127.6" r="1.7" fill="#f6e6c2" opacity="0.31"/><circle cx="648.8" cy="116.9" r="1.2" fill="#f6e6c2" opacity="0.75"/><circle cx="316.6" cy="135.7" r="1.4" fill="#f6e6c2" opacity="0.84"/><circle cx="277.3" cy="217.7" r="1.4" fill="#f6e6c2" opacity="0.63"/><circle cx="325.7" cy="95.6" r="0.7" fill="#f6e6c2" opacity="0.33"/><circle cx="65.2" cy="194.7" r="0.9" fill="#f6e6c2" opacity="0.35"/><circle cx="75.9" cy="220.0" r="1.6" fill="#f6e6c2" opacity="0.65"/><circle cx="229.9" cy="69.0" r="1.0" fill="#f6e6c2" opacity="0.53"/><circle cx="132.9" cy="120.3" r="0.9" fill="#f6e6c2" opacity="0.83"/><circle cx="768.6" cy="145.9" r="0.9" fill="#f6e6c2" opacity="0.83"/><circle cx="251.4" cy="97.9" r="0.6" fill="#f6e6c2" opacity="0.48"/><circle cx="380.2" cy="134.7" r="0.8" fill="#f6e6c2" opacity="0.55"/><circle cx="13.9" cy="74.6" r="0.7" fill="#f6e6c2" opacity="0.49"/><circle cx="42.5" cy="13.7" r="1.0" fill="#f6e6c2" opacity="0.39"/><circle cx="466.8" cy="141.4" r="1.5" fill="#f6e6c2" opacity="0.64"/>
+<circle cx="160" cy="110" r="120" fill="url(#moglow)"/>
+<circle cx="160" cy="110" r="40" fill="url(#moon)"/>
+<circle cx="172" cy="100" r="7" fill="#e8c97e" opacity=".35"/><circle cx="148" cy="122" r="4" fill="#e8c97e" opacity=".3"/>
+<!-- breathing rings centered on the body -->
+<g fill="none" stroke="#f2b134">
+<circle cx="430" cy="300" r="60" opacity=".30"/>
+<circle cx="430" cy="300" r="110" opacity=".18"/>
+<circle cx="430" cy="300" r="165" opacity=".10"/>
+</g>
+<!-- ground line -->
+<rect y="346" width="800" height="74" fill="#15110b"/>
+<line x1="0" y1="346" x2="800" y2="346" stroke="#2a2016" stroke-width="2"/>
+<!-- reclining figure silhouette -->
+<g fill="#0f0b07">
+<path d="M170 346 q10 -22 40 -22 l360 0 q70 0 92 18 q14 12 -2 14 l-486 0 q-12 0 -4 -10 Z"/>
+</g>
+<g fill="#1b140d">
+<!-- head -->
+<circle cx="600" cy="320" r="20"/>
+<!-- chest mound -->
+<path d="M380 346 q40 -34 96 -30 q40 4 70 14 q-90 22 -166 16 Z"/>
+</g>
+<!-- glowing body-scan points (rotation of consciousness) -->
+<g>
+<circle cx="600" cy="320" r="5.5" fill="#f6c66b"/>
+<circle cx="540" cy="332" r="4.5" fill="#f2b134" opacity=".9"/>
+<circle cx="470" cy="330" r="6" fill="#f6e6c2"/>
+<circle cx="400" cy="336" r="4.5" fill="#f2b134" opacity=".85"/>
+<circle cx="320" cy="338" r="4" fill="#f6c66b" opacity=".8"/>
+<circle cx="240" cy="340" r="4" fill="#f2b134" opacity=".7"/>
+</g>
+</svg></div>
+<div class="pc-body"><span class="cat">Meditation</span><h3>Yoga Nidra, the 'yogic sleep'</h3><p>A guided practice that reaches deep rest while you stay softly aware. The gentle on-ramp to sleep.</p>
+<div class="meta"><span class="mini-avatar">SU</span><span>Shivam Uttra</span><span class="dot">·</span><span>Jun 12, 2026</span></div></div></a><a class="post-card" href="#/post/grandmother">
+<div class="thumb"><svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A grandmother reading a glowing storybook to a child by lamplight">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#1d1812"/><stop offset="1" stop-color="#0e0b08"/></linearGradient>
+<radialGradient id="moon" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#fbe6b4"/><stop offset="60%" stop-color="#f2b134"/><stop offset="100%" stop-color="#c8861f"/></radialGradient>
+<radialGradient id="moglow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="rgba(242,177,52,.45)"/><stop offset="100%" stop-color="rgba(242,177,52,0)"/></radialGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#241d15"/><stop offset="1" stop-color="#15110c"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2a2016"/><stop offset="1" stop-color="#120e0a"/></linearGradient>
+<radialGradient id="lamp" cx="50%" cy="40%" r="60%">
+<stop offset="0" stop-color="rgba(246,198,107,.5)"/><stop offset="100%" stop-color="rgba(246,198,107,0)"/></radialGradient>
+</defs>
+<rect width="800" height="420" fill="url(#warm)"/>
+<!-- window with night sky -->
+<rect x="40" y="40" width="180" height="150" rx="8" fill="#11100c"/>
+<rect x="40" y="40" width="180" height="150" rx="8" fill="none" stroke="#3a2e20" stroke-width="4"/>
+<line x1="130" y1="40" x2="130" y2="190" stroke="#3a2e20" stroke-width="3"/>
+<line x1="40" y1="115" x2="220" y2="115" stroke="#3a2e20" stroke-width="3"/>
+<g><circle cx="146.0" cy="159.2" r="1.1" fill="#f6e6c2" opacity="0.45"/><circle cx="197.1" cy="33.7" r="1.5" fill="#f6e6c2" opacity="0.64"/><circle cx="18.3" cy="151.7" r="1.7" fill="#f6e6c2" opacity="0.63"/><circle cx="149.4" cy="147.7" r="0.8" fill="#f6e6c2" opacity="0.56"/><circle cx="105.8" cy="151.6" r="1.6" fill="#f6e6c2" opacity="0.75"/><circle cx="121.0" cy="161.6" r="1.4" fill="#f6e6c2" opacity="0.67"/><circle cx="53.7" cy="13.4" r="0.8" fill="#f6e6c2" opacity="0.47"/><circle cx="29.9" cy="151.8" r="1.3" fill="#f6e6c2" opacity="0.63"/><circle cx="129.0" cy="125.1" r="1.2" fill="#f6e6c2" opacity="0.25"/><circle cx="161.6" cy="136.7" r="1.2" fill="#f6e6c2" opacity="0.57"/><circle cx="135.3" cy="19.4" r="1.5" fill="#f6e6c2" opacity="0.4"/><circle cx="24.1" cy="53.7" r="1.5" fill="#f6e6c2" opacity="0.37"/><circle cx="150.6" cy="175.8" r="1.2" fill="#f6e6c2" opacity="0.48"/><circle cx="101.0" cy="125.6" r="1.5" fill="#f6e6c2" opacity="0.62"/><circle cx="132.1" cy="21.3" r="0.8" fill="#f6e6c2" opacity="0.4"/><circle cx="151.2" cy="60.4" r="1.3" fill="#f6e6c2" opacity="0.26"/></g>
+<circle cx="180" cy="78" r="16" fill="url(#moon)"/>
+<!-- lamp glow -->
+<ellipse cx="560" cy="150" rx="190" ry="170" fill="url(#lamp)"/>
+<!-- floor -->
+<rect y="346" width="800" height="74" fill="#171109"/>
+<line x1="0" y1="346" x2="800" y2="346" stroke="#2c2014" stroke-width="2"/>
+<!-- lamp -->
+<g>
+<rect x="690" y="120" width="6" height="226" fill="#2c2014"/>
+<path d="M660 120 h66 l-12 -34 h-42 Z" fill="#c8861f"/>
+<path d="M660 120 h66 l-12 -34 h-42 Z" fill="#f6c66b" opacity=".5"/>
+<rect x="668" y="346" width="50" height="8" rx="3" fill="#2c2014"/>
+</g>
+<!-- grandmother (left, larger) -->
+<g fill="#0f0b07">
+<path d="M360 346 q-6 -118 70 -150 q70 -28 96 26 q22 44 18 124 Z"/>
+<circle cx="452" cy="172" r="34"/>
+<!-- hair bun -->
+<circle cx="452" cy="150" r="16" fill="#1c150f"/>
+</g>
+<!-- child (right, smaller, leaning in) -->
+<g fill="#140f09">
+<path d="M548 346 q-8 -70 44 -86 q46 -12 58 28 q10 34 6 58 Z"/>
+<circle cx="590" cy="240" r="24"/>
+</g>
+<!-- glowing open book between them -->
+<g transform="translate(500 286)">
+<path d="M0 0 q-46 -20 -86 -6 l0 56 q40 -14 86 6 Z" fill="#2a2016"/>
+<path d="M0 0 q46 -20 86 -6 l0 56 q-40 -14 -86 6 Z" fill="#241d15"/>
+<path d="M0 0 q-46 -20 -86 -6" fill="none" stroke="#f6c66b" stroke-width="2" opacity=".7"/>
+<path d="M0 0 q46 -20 86 -6" fill="none" stroke="#f6c66b" stroke-width="2" opacity=".7"/>
+<ellipse cx="0" cy="6" rx="60" ry="26" fill="url(#lamp)" opacity=".9"/>
+</g>
+</svg></div>
+<div class="pc-body"><span class="cat">Sleep & family</span><h3>A grandmother's bedtime story</h3><p>The oldest sleep ritual we have — and the quiet, important work it does for a child.</p>
+<div class="meta"><span class="mini-avatar">KJ</span><span>Kanishka Joshi</span><span class="dot">·</span><span>Jun 12, 2026</span></div></div></a></section>
+<footer class="page-foot"><a href="#/">&larr; Home</a></footer></div></section><section class="route-view" id="view-post-military"><div class="pwrap"><article>
+<span class="eyebrow">Sleep technique</span>
+<h1>The Military Sleep Method: how to fall asleep in two minutes</h1>
+<div class="byline"><span class="avatar">SA</span><span>By <b>Shubham Aditya</b></span><span class="dot">·</span><span>June 12, 2026</span><span class="dot">·</span><span>5 min read</span></div>
+<figure><svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A figure resting in a canoe on a calm moonlit lake">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#1d1812"/><stop offset="1" stop-color="#0e0b08"/></linearGradient>
+<radialGradient id="moon" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#fbe6b4"/><stop offset="60%" stop-color="#f2b134"/><stop offset="100%" stop-color="#c8861f"/></radialGradient>
+<radialGradient id="moglow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="rgba(242,177,52,.45)"/><stop offset="100%" stop-color="rgba(242,177,52,0)"/></radialGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#241d15"/><stop offset="1" stop-color="#15110c"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2a2016"/><stop offset="1" stop-color="#120e0a"/></linearGradient>
+<radialGradient id="lamp" cx="50%" cy="40%" r="60%">
+<stop offset="0" stop-color="rgba(246,198,107,.5)"/><stop offset="100%" stop-color="rgba(246,198,107,0)"/></radialGradient>
+</defs>
+<rect width="800" height="420" fill="url(#sky)"/>
+<rect width="800" height="250" fill="url(#sky)"/>
+<circle cx="262.6" cy="41.5" r="1.4" fill="#f6e6c2" opacity="0.29"/><circle cx="428.0" cy="89.2" r="0.7" fill="#f6e6c2" opacity="0.55"/><circle cx="39.2" cy="104.3" r="0.7" fill="#f6e6c2" opacity="0.3"/><circle cx="341.1" cy="191.6" r="0.7" fill="#f6e6c2" opacity="0.38"/><circle cx="499.4" cy="218.4" r="1.3" fill="#f6e6c2" opacity="0.49"/><circle cx="771.5" cy="18.3" r="1.6" fill="#f6e6c2" opacity="0.42"/><circle cx="122.5" cy="34.1" r="1.0" fill="#f6e6c2" opacity="0.74"/><circle cx="151.0" cy="137.1" r="1.4" fill="#f6e6c2" opacity="0.47"/><circle cx="437.2" cy="21.9" r="0.7" fill="#f6e6c2" opacity="0.37"/><circle cx="540.7" cy="102.9" r="1.0" fill="#f6e6c2" opacity="0.6"/><circle cx="363.5" cy="74.5" r="1.6" fill="#f6e6c2" opacity="0.67"/><circle cx="200.4" cy="135.5" r="1.2" fill="#f6e6c2" opacity="0.78"/><circle cx="579.0" cy="71.9" r="1.8" fill="#f6e6c2" opacity="0.32"/><circle cx="336.1" cy="176.1" r="0.8" fill="#f6e6c2" opacity="0.54"/><circle cx="40.6" cy="156.3" r="1.5" fill="#f6e6c2" opacity="0.59"/><circle cx="692.9" cy="77.7" r="1.4" fill="#f6e6c2" opacity="0.61"/><circle cx="462.3" cy="109.3" r="1.6" fill="#f6e6c2" opacity="0.82"/><circle cx="379.8" cy="155.4" r="0.7" fill="#f6e6c2" opacity="0.67"/><circle cx="514.8" cy="228.5" r="1.6" fill="#f6e6c2" opacity="0.42"/><circle cx="310.9" cy="156.4" r="0.6" fill="#f6e6c2" opacity="0.53"/><circle cx="141.1" cy="34.0" r="0.7" fill="#f6e6c2" opacity="0.71"/><circle cx="110.9" cy="63.0" r="1.1" fill="#f6e6c2" opacity="0.77"/><circle cx="72.9" cy="107.7" r="1.3" fill="#f6e6c2" opacity="0.78"/><circle cx="649.0" cy="199.8" r="0.9" fill="#f6e6c2" opacity="0.5"/><circle cx="289.8" cy="204.3" r="1.7" fill="#f6e6c2" opacity="0.34"/><circle cx="147.4" cy="59.5" r="0.9" fill="#f6e6c2" opacity="0.54"/><circle cx="469.5" cy="66.3" r="0.6" fill="#f6e6c2" opacity="0.5"/><circle cx="298.0" cy="133.7" r="1.7" fill="#f6e6c2" opacity="0.66"/><circle cx="412.1" cy="145.1" r="1.4" fill="#f6e6c2" opacity="0.28"/><circle cx="711.6" cy="181.2" r="1.6" fill="#f6e6c2" opacity="0.73"/><circle cx="316.1" cy="96.6" r="0.7" fill="#f6e6c2" opacity="0.63"/><circle cx="58.6" cy="23.0" r="0.9" fill="#f6e6c2" opacity="0.35"/><circle cx="275.2" cy="19.7" r="0.6" fill="#f6e6c2" opacity="0.34"/><circle cx="89.1" cy="88.7" r="0.6" fill="#f6e6c2" opacity="0.77"/><circle cx="489.0" cy="41.0" r="0.9" fill="#f6e6c2" opacity="0.46"/><circle cx="294.0" cy="35.3" r="1.6" fill="#f6e6c2" opacity="0.85"/><circle cx="373.5" cy="115.4" r="0.7" fill="#f6e6c2" opacity="0.31"/><circle cx="277.3" cy="66.8" r="1.6" fill="#f6e6c2" opacity="0.35"/><circle cx="28.0" cy="219.1" r="1.2" fill="#f6e6c2" opacity="0.34"/><circle cx="433.7" cy="14.0" r="1.2" fill="#f6e6c2" opacity="0.84"/><circle cx="683.4" cy="162.6" r="0.9" fill="#f6e6c2" opacity="0.47"/><circle cx="140.3" cy="179.4" r="1.2" fill="#f6e6c2" opacity="0.72"/><circle cx="267.1" cy="57.5" r="1.6" fill="#f6e6c2" opacity="0.84"/><circle cx="675.1" cy="186.9" r="1.6" fill="#f6e6c2" opacity="0.69"/><circle cx="186.9" cy="122.9" r="1.0" fill="#f6e6c2" opacity="0.27"/><circle cx="31.8" cy="70.0" r="0.9" fill="#f6e6c2" opacity="0.67"/><circle cx="756.1" cy="107.3" r="1.7" fill="#f6e6c2" opacity="0.84"/><circle cx="754.9" cy="88.9" r="0.9" fill="#f6e6c2" opacity="0.39"/><circle cx="163.4" cy="53.4" r="1.3" fill="#f6e6c2" opacity="0.79"/><circle cx="665.5" cy="114.4" r="1.4" fill="#f6e6c2" opacity="0.73"/><circle cx="76.1" cy="154.7" r="1.7" fill="#f6e6c2" opacity="0.72"/><circle cx="595.1" cy="114.1" r="0.8" fill="#f6e6c2" opacity="0.72"/><circle cx="269.4" cy="185.8" r="1.8" fill="#f6e6c2" opacity="0.49"/><circle cx="323.1" cy="218.2" r="1.5" fill="#f6e6c2" opacity="0.35"/><circle cx="109.1" cy="41.6" r="1.7" fill="#f6e6c2" opacity="0.73"/><circle cx="124.0" cy="191.5" r="1.8" fill="#f6e6c2" opacity="0.64"/><circle cx="283.3" cy="129.8" r="0.8" fill="#f6e6c2" opacity="0.26"/><circle cx="767.3" cy="152.2" r="1.2" fill="#f6e6c2" opacity="0.81"/><circle cx="348.4" cy="201.5" r="1.6" fill="#f6e6c2" opacity="0.38"/><circle cx="206.4" cy="73.0" r="0.9" fill="#f6e6c2" opacity="0.6"/>
+<circle cx="610" cy="95" r="120" fill="url(#moglow)"/>
+<circle cx="610" cy="95" r="46" fill="url(#moon)"/>
+1d1812" opacity="0.55"/>#1d1812" opacity="0.55"/>
+<!-- distant hills -->
+<path d="M0 250 Q160 205 330 240 T800 232 V250 Z" fill="#1a140e"/>
+<path d="M0 252 Q220 222 470 248 T800 244 V252 Z" fill="#15100b"/>
+<!-- water -->
+<rect y="250" width="800" height="170" fill="url(#water)"/>
+<!-- moon reflection -->
+<g opacity="0.5">
+<rect x="600" y="262" width="20" height="6" rx="3" fill="#f2b134"/>
+<rect x="596" y="280" width="28" height="5" rx="2.5" fill="#f2b134" opacity=".8"/>
+<rect x="600" y="300" width="20" height="5" rx="2.5" fill="#f2b134" opacity=".6"/>
+<rect x="595" y="322" width="30" height="4" rx="2" fill="#f2b134" opacity=".4"/>
+</g>
+<!-- ripples -->
+<g stroke="#f6c66b" stroke-width="1.2" fill="none" opacity=".22">
+<path d="M70 300 q40 -8 80 0 t80 0"/>
+<path d="M120 340 q50 -9 100 0 t100 0"/>
+<path d="M430 318 q45 -8 90 0 t90 0"/>
+</g>
+<!-- canoe -->
+<g transform="translate(250 312)">
+<path d="M-150 18 q150 46 300 0 q-30 26 -150 26 q-120 0 -150 -26 Z" fill="#0c0a08"/>
+<path d="M-150 18 q150 40 300 0" fill="none" stroke="#3a2e20" stroke-width="3"/>
+<!-- reclining figure -->
+<path d="M-95 16 q10 -16 34 -14 l120 2 q26 0 30 12 q-92 18 -184 0 Z" fill="#1c150f"/>
+<circle cx="80" cy="6" r="11" fill="#241b12"/>
+</g>
+</svg><figcaption>Illustration · Reverie</figcaption></figure>
+<p class="lead">It was designed to help fighter pilots fall asleep in two minutes flat — sitting upright, in daylight, with gunfire in the distance. Decades later, it still works for the rest of us.</p>
+<p>If you spend your nights staring at the ceiling, rehearsing tomorrow's to-do list, you're not short on willpower — you're short on a method. The <strong>Military Sleep Method</strong> is one of the most reliable, and it asks nothing of you but a few minutes of practice.</p>
+
+<h2>Where it came from</h2>
+<p>The technique was popularised in <em>Relax and Win: Championship Performance</em>, a book by sprint coach Lloyd "Bud" Winter. During the Second World War, the U.S. Navy Pre-Flight School needed a way to keep exhausted, adrenaline-soaked pilots from making fatal mistakes. Fatigue was getting people killed. So they built a routine to teach the body to fall asleep on command.</p>
+<p>According to Winter, after about six weeks of consistent practice, the majority of pilots could fall asleep within two minutes of closing their eyes — even after drinking coffee, even with the noise of combat nearby. The number most often quoted is a 96% success rate. Treat that as the book's claim rather than a clinical result, but the underlying mechanics are sound: it's structured <strong>progressive muscle relaxation</strong> followed by mental imagery, two things sleep science genuinely supports.</p>
+
+<div class="mid-illustration"><svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A figure resting in a canoe on a calm moonlit lake">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#1d1812"/><stop offset="1" stop-color="#0e0b08"/></linearGradient>
+<radialGradient id="moon" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#fbe6b4"/><stop offset="60%" stop-color="#f2b134"/><stop offset="100%" stop-color="#c8861f"/></radialGradient>
+<radialGradient id="moglow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="rgba(242,177,52,.45)"/><stop offset="100%" stop-color="rgba(242,177,52,0)"/></radialGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#241d15"/><stop offset="1" stop-color="#15110c"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2a2016"/><stop offset="1" stop-color="#120e0a"/></linearGradient>
+<radialGradient id="lamp" cx="50%" cy="40%" r="60%">
+<stop offset="0" stop-color="rgba(246,198,107,.5)"/><stop offset="100%" stop-color="rgba(246,198,107,0)"/></radialGradient>
+</defs>
+<rect width="800" height="420" fill="url(#sky)"/>
+<rect width="800" height="250" fill="url(#sky)"/>
+<circle cx="262.6" cy="41.5" r="1.4" fill="#f6e6c2" opacity="0.29"/><circle cx="428.0" cy="89.2" r="0.7" fill="#f6e6c2" opacity="0.55"/><circle cx="39.2" cy="104.3" r="0.7" fill="#f6e6c2" opacity="0.3"/><circle cx="341.1" cy="191.6" r="0.7" fill="#f6e6c2" opacity="0.38"/><circle cx="499.4" cy="218.4" r="1.3" fill="#f6e6c2" opacity="0.49"/><circle cx="771.5" cy="18.3" r="1.6" fill="#f6e6c2" opacity="0.42"/><circle cx="122.5" cy="34.1" r="1.0" fill="#f6e6c2" opacity="0.74"/><circle cx="151.0" cy="137.1" r="1.4" fill="#f6e6c2" opacity="0.47"/><circle cx="437.2" cy="21.9" r="0.7" fill="#f6e6c2" opacity="0.37"/><circle cx="540.7" cy="102.9" r="1.0" fill="#f6e6c2" opacity="0.6"/><circle cx="363.5" cy="74.5" r="1.6" fill="#f6e6c2" opacity="0.67"/><circle cx="200.4" cy="135.5" r="1.2" fill="#f6e6c2" opacity="0.78"/><circle cx="579.0" cy="71.9" r="1.8" fill="#f6e6c2" opacity="0.32"/><circle cx="336.1" cy="176.1" r="0.8" fill="#f6e6c2" opacity="0.54"/><circle cx="40.6" cy="156.3" r="1.5" fill="#f6e6c2" opacity="0.59"/><circle cx="692.9" cy="77.7" r="1.4" fill="#f6e6c2" opacity="0.61"/><circle cx="462.3" cy="109.3" r="1.6" fill="#f6e6c2" opacity="0.82"/><circle cx="379.8" cy="155.4" r="0.7" fill="#f6e6c2" opacity="0.67"/><circle cx="514.8" cy="228.5" r="1.6" fill="#f6e6c2" opacity="0.42"/><circle cx="310.9" cy="156.4" r="0.6" fill="#f6e6c2" opacity="0.53"/><circle cx="141.1" cy="34.0" r="0.7" fill="#f6e6c2" opacity="0.71"/><circle cx="110.9" cy="63.0" r="1.1" fill="#f6e6c2" opacity="0.77"/><circle cx="72.9" cy="107.7" r="1.3" fill="#f6e6c2" opacity="0.78"/><circle cx="649.0" cy="199.8" r="0.9" fill="#f6e6c2" opacity="0.5"/><circle cx="289.8" cy="204.3" r="1.7" fill="#f6e6c2" opacity="0.34"/><circle cx="147.4" cy="59.5" r="0.9" fill="#f6e6c2" opacity="0.54"/><circle cx="469.5" cy="66.3" r="0.6" fill="#f6e6c2" opacity="0.5"/><circle cx="298.0" cy="133.7" r="1.7" fill="#f6e6c2" opacity="0.66"/><circle cx="412.1" cy="145.1" r="1.4" fill="#f6e6c2" opacity="0.28"/><circle cx="711.6" cy="181.2" r="1.6" fill="#f6e6c2" opacity="0.73"/><circle cx="316.1" cy="96.6" r="0.7" fill="#f6e6c2" opacity="0.63"/><circle cx="58.6" cy="23.0" r="0.9" fill="#f6e6c2" opacity="0.35"/><circle cx="275.2" cy="19.7" r="0.6" fill="#f6e6c2" opacity="0.34"/><circle cx="89.1" cy="88.7" r="0.6" fill="#f6e6c2" opacity="0.77"/><circle cx="489.0" cy="41.0" r="0.9" fill="#f6e6c2" opacity="0.46"/><circle cx="294.0" cy="35.3" r="1.6" fill="#f6e6c2" opacity="0.85"/><circle cx="373.5" cy="115.4" r="0.7" fill="#f6e6c2" opacity="0.31"/><circle cx="277.3" cy="66.8" r="1.6" fill="#f6e6c2" opacity="0.35"/><circle cx="28.0" cy="219.1" r="1.2" fill="#f6e6c2" opacity="0.34"/><circle cx="433.7" cy="14.0" r="1.2" fill="#f6e6c2" opacity="0.84"/><circle cx="683.4" cy="162.6" r="0.9" fill="#f6e6c2" opacity="0.47"/><circle cx="140.3" cy="179.4" r="1.2" fill="#f6e6c2" opacity="0.72"/><circle cx="267.1" cy="57.5" r="1.6" fill="#f6e6c2" opacity="0.84"/><circle cx="675.1" cy="186.9" r="1.6" fill="#f6e6c2" opacity="0.69"/><circle cx="186.9" cy="122.9" r="1.0" fill="#f6e6c2" opacity="0.27"/><circle cx="31.8" cy="70.0" r="0.9" fill="#f6e6c2" opacity="0.67"/><circle cx="756.1" cy="107.3" r="1.7" fill="#f6e6c2" opacity="0.84"/><circle cx="754.9" cy="88.9" r="0.9" fill="#f6e6c2" opacity="0.39"/><circle cx="163.4" cy="53.4" r="1.3" fill="#f6e6c2" opacity="0.79"/><circle cx="665.5" cy="114.4" r="1.4" fill="#f6e6c2" opacity="0.73"/><circle cx="76.1" cy="154.7" r="1.7" fill="#f6e6c2" opacity="0.72"/><circle cx="595.1" cy="114.1" r="0.8" fill="#f6e6c2" opacity="0.72"/><circle cx="269.4" cy="185.8" r="1.8" fill="#f6e6c2" opacity="0.49"/><circle cx="323.1" cy="218.2" r="1.5" fill="#f6e6c2" opacity="0.35"/><circle cx="109.1" cy="41.6" r="1.7" fill="#f6e6c2" opacity="0.73"/><circle cx="124.0" cy="191.5" r="1.8" fill="#f6e6c2" opacity="0.64"/><circle cx="283.3" cy="129.8" r="0.8" fill="#f6e6c2" opacity="0.26"/><circle cx="767.3" cy="152.2" r="1.2" fill="#f6e6c2" opacity="0.81"/><circle cx="348.4" cy="201.5" r="1.6" fill="#f6e6c2" opacity="0.38"/><circle cx="206.4" cy="73.0" r="0.9" fill="#f6e6c2" opacity="0.6"/>
+<circle cx="610" cy="95" r="120" fill="url(#moglow)"/>
+<circle cx="610" cy="95" r="46" fill="url(#moon)"/>
+1d1812" opacity="0.55"/>#1d1812" opacity="0.55"/>
+<!-- distant hills -->
+<path d="M0 250 Q160 205 330 240 T800 232 V250 Z" fill="#1a140e"/>
+<path d="M0 252 Q220 222 470 248 T800 244 V252 Z" fill="#15100b"/>
+<!-- water -->
+<rect y="250" width="800" height="170" fill="url(#water)"/>
+<!-- moon reflection -->
+<g opacity="0.5">
+<rect x="600" y="262" width="20" height="6" rx="3" fill="#f2b134"/>
+<rect x="596" y="280" width="28" height="5" rx="2.5" fill="#f2b134" opacity=".8"/>
+<rect x="600" y="300" width="20" height="5" rx="2.5" fill="#f2b134" opacity=".6"/>
+<rect x="595" y="322" width="30" height="4" rx="2" fill="#f2b134" opacity=".4"/>
+</g>
+<!-- ripples -->
+<g stroke="#f6c66b" stroke-width="1.2" fill="none" opacity=".22">
+<path d="M70 300 q40 -8 80 0 t80 0"/>
+<path d="M120 340 q50 -9 100 0 t100 0"/>
+<path d="M430 318 q45 -8 90 0 t90 0"/>
+</g>
+<!-- canoe -->
+<g transform="translate(250 312)">
+<path d="M-150 18 q150 46 300 0 q-30 26 -150 26 q-120 0 -150 -26 Z" fill="#0c0a08"/>
+<path d="M-150 18 q150 40 300 0" fill="none" stroke="#3a2e20" stroke-width="3"/>
+<!-- reclining figure -->
+<path d="M-95 16 q10 -16 34 -14 l120 2 q26 0 30 12 q-92 18 -184 0 Z" fill="#1c150f"/>
+<circle cx="80" cy="6" r="11" fill="#241b12"/>
+</g>
+</svg></div>
+
+<h2>How to do it, step by step</h2>
+<p>The whole sequence moves from the top of your body to the bottom, then quiets the mind. Go slowly — the relaxing <em>is</em> the technique.</p>
+<ol>
+<li><strong>Relax your face.</strong> Soften your forehead, let your jaw fall slack, unclench your tongue, and release the tiny muscles around your eyes. The face holds more tension than we notice — let it go first.</li>
+<li><strong>Drop your shoulders and arms.</strong> Let your shoulders fall as low as they'll go. Then relax one arm at a time, from the upper arm down to the fingertips. Feel the weight of each limb sink.</li>
+<li><strong>Exhale and release your chest.</strong> Breathe out slowly and let your chest soften. A long exhale is a direct signal to your nervous system that it's safe to power down.</li>
+<li><strong>Relax your legs.</strong> Work down from your thighs to your calves to your feet, letting each part go heavy and still.</li>
+<li><strong>Clear your mind for ten seconds.</strong> This is the part most people skip — and it's the most important. Hold one calm image and nothing else.</li>
+</ol>
+
+<h2>The trick to a quiet mind</h2>
+<p>Winter offered three mental images to keep the mind from wandering. Pick whichever one your imagination settles into most easily:</p>
+<ul>
+<li>You're lying in a canoe on a perfectly still lake, nothing above you but a clear blue sky.</li>
+<li>You're nestled in a black velvet hammock in a pitch-dark room.</li>
+<li>If images won't come, simply repeat the words <em>"don't think… don't think… don't think"</em> for ten seconds.</li>
+</ul>
+<p>The point isn't the picture itself. It's that holding a single, gentle focus crowds out the anxious chatter that keeps you awake.</p>
+
+<div class="callout"><h3>If it doesn't work the first night</h3><p>It usually doesn't — and that's expected. This is a trained skill, not a switch. The pilots practised for six weeks. Run through the steps nightly, keep the room dark and cool, and give your body time to learn the pattern. Most people notice a difference well before they master it.</p></div>
+
+<h2>Why a bedtime story helps it stick</h2>
+<p>The hardest step is the last one: quieting the mind. That's exactly where a calm, narrated story earns its place. Instead of fighting your thoughts, you give them somewhere soft to rest — a single voice to follow into the dark. Pair the Military Method's body relaxation with a gentle story and you've handled both halves of falling asleep: the body and the mind.</p>
+<div class="cta"><h2>Quiet the mind the easy way.</h2><p>Reverie reads you to sleep — bedtime stories, meditation and more, hands-free with Sleep Mode.</p><div class="stores"><a class="store-badge js-store" data-store="ios" href="https://apps.apple.com/app/id0000000000" aria-label="Download on the App Store"><svg width="24" height="24" viewBox="0 0 24 24" fill="#f5ecdd"><path d="M16.5 1.6c.1 1-.3 2-.9 2.8-.7.8-1.7 1.4-2.7 1.3-.1-1 .4-2 .9-2.6.7-.8 1.8-1.4 2.7-1.5Zm2.6 16.2c-.5 1.1-.7 1.6-1.3 2.6-.9 1.4-2.1 3.1-3.6 3.1-1.3 0-1.7-.9-3.5-.9s-2.2.8-3.5.9c-1.5 0-2.6-1.5-3.5-2.9-2.5-3.9-2.7-8.4-1.2-10.8 1-1.7 2.7-2.7 4.3-2.7 1.6 0 2.6 1 3.9 1 1.3 0 2-1 3.9-1 1.4 0 2.9.8 3.9 2.1-3.4 1.9-2.9 6.8.6 8.6Z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a><a class="store-badge js-store" data-store="android" href="https://play.google.com/store/apps/details?id=YOUR.PACKAGE.NAME" aria-label="Get it on Google Play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3.6 2.3 13 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Z" fill="#f2b134"/><path d="M16.8 8.6 5.2 2.1 14 11l2.8-2.4Z" fill="#f5ecdd"/><path d="M16.8 15.4 14 13l-8.8 8.9 11.6-6.5Z" fill="#f6c66b"/><path d="m20.4 10.8-3.6-2-3 2.2 3 2.6 3.6-2c.7-.4.7-1.4 0-1.8Z" fill="#c8861f"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a></div></div>
+</article><footer class="page-foot"><a href="#/journal">&larr; Back to the Journal</a> &nbsp;·&nbsp; <a href="#/">Home</a></footer></div></section><section class="route-view" id="view-post-yoga"><div class="pwrap"><article>
+<span class="eyebrow">Meditation</span>
+<h1>Yoga Nidra: the 'yogic sleep' that melts away a restless mind</h1>
+<div class="byline"><span class="avatar">SU</span><span>By <b>Shivam Uttra</b></span><span class="dot">·</span><span>June 12, 2026</span><span class="dot">·</span><span>5 min read</span></div>
+<figure><svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A person lying in deep relaxation with breathing rings and glowing points along the body">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#1d1812"/><stop offset="1" stop-color="#0e0b08"/></linearGradient>
+<radialGradient id="moon" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#fbe6b4"/><stop offset="60%" stop-color="#f2b134"/><stop offset="100%" stop-color="#c8861f"/></radialGradient>
+<radialGradient id="moglow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="rgba(242,177,52,.45)"/><stop offset="100%" stop-color="rgba(242,177,52,0)"/></radialGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#241d15"/><stop offset="1" stop-color="#15110c"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2a2016"/><stop offset="1" stop-color="#120e0a"/></linearGradient>
+<radialGradient id="lamp" cx="50%" cy="40%" r="60%">
+<stop offset="0" stop-color="rgba(246,198,107,.5)"/><stop offset="100%" stop-color="rgba(246,198,107,0)"/></radialGradient>
+</defs>
+<rect width="800" height="420" fill="url(#sky)"/>
+<circle cx="212.3" cy="113.6" r="0.8" fill="#f6e6c2" opacity="0.8"/><circle cx="286.0" cy="123.5" r="1.3" fill="#f6e6c2" opacity="0.79"/><circle cx="338.1" cy="239.3" r="1.2" fill="#f6e6c2" opacity="0.57"/><circle cx="418.3" cy="12.7" r="1.1" fill="#f6e6c2" opacity="0.36"/><circle cx="13.1" cy="209.4" r="0.8" fill="#f6e6c2" opacity="0.53"/><circle cx="575.7" cy="148.2" r="1.0" fill="#f6e6c2" opacity="0.56"/><circle cx="443.2" cy="205.6" r="0.7" fill="#f6e6c2" opacity="0.59"/><circle cx="203.8" cy="77.8" r="1.5" fill="#f6e6c2" opacity="0.55"/><circle cx="448.1" cy="199.5" r="1.7" fill="#f6e6c2" opacity="0.52"/><circle cx="487.8" cy="135.4" r="1.2" fill="#f6e6c2" opacity="0.67"/><circle cx="362.8" cy="142.4" r="1.2" fill="#f6e6c2" opacity="0.81"/><circle cx="555.4" cy="228.9" r="1.7" fill="#f6e6c2" opacity="0.41"/><circle cx="446.4" cy="245.7" r="1.6" fill="#f6e6c2" opacity="0.33"/><circle cx="104.9" cy="119.4" r="0.7" fill="#f6e6c2" opacity="0.39"/><circle cx="67.0" cy="176.7" r="1.5" fill="#f6e6c2" opacity="0.79"/><circle cx="130.5" cy="188.5" r="1.4" fill="#f6e6c2" opacity="0.34"/><circle cx="698.6" cy="251.8" r="0.9" fill="#f6e6c2" opacity="0.82"/><circle cx="320.6" cy="130.8" r="1.8" fill="#f6e6c2" opacity="0.75"/><circle cx="135.9" cy="116.7" r="1.2" fill="#f6e6c2" opacity="0.45"/><circle cx="162.7" cy="88.3" r="1.5" fill="#f6e6c2" opacity="0.26"/><circle cx="442.2" cy="119.0" r="0.6" fill="#f6e6c2" opacity="0.45"/><circle cx="496.7" cy="137.1" r="0.7" fill="#f6e6c2" opacity="0.84"/><circle cx="624.9" cy="252.9" r="0.7" fill="#f6e6c2" opacity="0.41"/><circle cx="40.9" cy="204.3" r="0.9" fill="#f6e6c2" opacity="0.33"/><circle cx="339.4" cy="237.7" r="1.6" fill="#f6e6c2" opacity="0.41"/><circle cx="126.5" cy="239.6" r="1.3" fill="#f6e6c2" opacity="0.67"/><circle cx="79.8" cy="22.5" r="1.4" fill="#f6e6c2" opacity="0.51"/><circle cx="66.5" cy="244.5" r="1.4" fill="#f6e6c2" opacity="0.73"/><circle cx="75.3" cy="223.8" r="0.7" fill="#f6e6c2" opacity="0.77"/><circle cx="363.9" cy="93.5" r="1.3" fill="#f6e6c2" opacity="0.81"/><circle cx="218.9" cy="40.6" r="1.2" fill="#f6e6c2" opacity="0.39"/><circle cx="95.4" cy="48.7" r="0.7" fill="#f6e6c2" opacity="0.37"/><circle cx="253.4" cy="84.9" r="1.5" fill="#f6e6c2" opacity="0.42"/><circle cx="400.1" cy="52.8" r="1.0" fill="#f6e6c2" opacity="0.26"/><circle cx="205.4" cy="11.9" r="1.5" fill="#f6e6c2" opacity="0.58"/><circle cx="157.8" cy="127.6" r="1.7" fill="#f6e6c2" opacity="0.31"/><circle cx="648.8" cy="116.9" r="1.2" fill="#f6e6c2" opacity="0.75"/><circle cx="316.6" cy="135.7" r="1.4" fill="#f6e6c2" opacity="0.84"/><circle cx="277.3" cy="217.7" r="1.4" fill="#f6e6c2" opacity="0.63"/><circle cx="325.7" cy="95.6" r="0.7" fill="#f6e6c2" opacity="0.33"/><circle cx="65.2" cy="194.7" r="0.9" fill="#f6e6c2" opacity="0.35"/><circle cx="75.9" cy="220.0" r="1.6" fill="#f6e6c2" opacity="0.65"/><circle cx="229.9" cy="69.0" r="1.0" fill="#f6e6c2" opacity="0.53"/><circle cx="132.9" cy="120.3" r="0.9" fill="#f6e6c2" opacity="0.83"/><circle cx="768.6" cy="145.9" r="0.9" fill="#f6e6c2" opacity="0.83"/><circle cx="251.4" cy="97.9" r="0.6" fill="#f6e6c2" opacity="0.48"/><circle cx="380.2" cy="134.7" r="0.8" fill="#f6e6c2" opacity="0.55"/><circle cx="13.9" cy="74.6" r="0.7" fill="#f6e6c2" opacity="0.49"/><circle cx="42.5" cy="13.7" r="1.0" fill="#f6e6c2" opacity="0.39"/><circle cx="466.8" cy="141.4" r="1.5" fill="#f6e6c2" opacity="0.64"/>
+<circle cx="160" cy="110" r="120" fill="url(#moglow)"/>
+<circle cx="160" cy="110" r="40" fill="url(#moon)"/>
+<circle cx="172" cy="100" r="7" fill="#e8c97e" opacity=".35"/><circle cx="148" cy="122" r="4" fill="#e8c97e" opacity=".3"/>
+<!-- breathing rings centered on the body -->
+<g fill="none" stroke="#f2b134">
+<circle cx="430" cy="300" r="60" opacity=".30"/>
+<circle cx="430" cy="300" r="110" opacity=".18"/>
+<circle cx="430" cy="300" r="165" opacity=".10"/>
+</g>
+<!-- ground line -->
+<rect y="346" width="800" height="74" fill="#15110b"/>
+<line x1="0" y1="346" x2="800" y2="346" stroke="#2a2016" stroke-width="2"/>
+<!-- reclining figure silhouette -->
+<g fill="#0f0b07">
+<path d="M170 346 q10 -22 40 -22 l360 0 q70 0 92 18 q14 12 -2 14 l-486 0 q-12 0 -4 -10 Z"/>
+</g>
+<g fill="#1b140d">
+<!-- head -->
+<circle cx="600" cy="320" r="20"/>
+<!-- chest mound -->
+<path d="M380 346 q40 -34 96 -30 q40 4 70 14 q-90 22 -166 16 Z"/>
+</g>
+<!-- glowing body-scan points (rotation of consciousness) -->
+<g>
+<circle cx="600" cy="320" r="5.5" fill="#f6c66b"/>
+<circle cx="540" cy="332" r="4.5" fill="#f2b134" opacity=".9"/>
+<circle cx="470" cy="330" r="6" fill="#f6e6c2"/>
+<circle cx="400" cy="336" r="4.5" fill="#f2b134" opacity=".85"/>
+<circle cx="320" cy="338" r="4" fill="#f6c66b" opacity=".8"/>
+<circle cx="240" cy="340" r="4" fill="#f2b134" opacity=".7"/>
+</g>
+</svg><figcaption>Illustration · Reverie</figcaption></figure>
+<p class="lead">Yoga Nidra means "yogic sleep" — but you don't actually fall asleep. You float in the doorway between waking and dreaming, where the body rests as deeply as it does at night while the mind stays softly aware.</p>
+<p>If meditation has always felt like hard work — sitting up straight, fighting to empty your mind — Yoga Nidra is its gentler cousin. You lie down, you listen, and a guiding voice does the rest. It's one of the most accessible ways to reach deep relaxation, and a remarkably effective on-ramp to sleep.</p>
+
+<h2>What it actually is</h2>
+<p>Yoga Nidra is a guided practice with roots in ancient yogic and tantric tradition, brought to a modern audience in the twentieth century by teachers such as Swami Satyananda Saraswati. In recent years it has resurfaced under a new name — <strong>NSDR, or Non-Sleep Deep Rest</strong> — as researchers and busy people alike rediscover how restorative a conscious rest can be.</p>
+<p>Unlike a nap, you remain at the threshold of sleep the entire time. That liminal state is where the nervous system shifts out of "fight or flight" and into "rest and digest," slowing the heart, softening the breath, and releasing the tension you've been carrying without realising it.</p>
+
+<div class="mid-illustration"><svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A person lying in deep relaxation with breathing rings and glowing points along the body">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#1d1812"/><stop offset="1" stop-color="#0e0b08"/></linearGradient>
+<radialGradient id="moon" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#fbe6b4"/><stop offset="60%" stop-color="#f2b134"/><stop offset="100%" stop-color="#c8861f"/></radialGradient>
+<radialGradient id="moglow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="rgba(242,177,52,.45)"/><stop offset="100%" stop-color="rgba(242,177,52,0)"/></radialGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#241d15"/><stop offset="1" stop-color="#15110c"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2a2016"/><stop offset="1" stop-color="#120e0a"/></linearGradient>
+<radialGradient id="lamp" cx="50%" cy="40%" r="60%">
+<stop offset="0" stop-color="rgba(246,198,107,.5)"/><stop offset="100%" stop-color="rgba(246,198,107,0)"/></radialGradient>
+</defs>
+<rect width="800" height="420" fill="url(#sky)"/>
+<circle cx="212.3" cy="113.6" r="0.8" fill="#f6e6c2" opacity="0.8"/><circle cx="286.0" cy="123.5" r="1.3" fill="#f6e6c2" opacity="0.79"/><circle cx="338.1" cy="239.3" r="1.2" fill="#f6e6c2" opacity="0.57"/><circle cx="418.3" cy="12.7" r="1.1" fill="#f6e6c2" opacity="0.36"/><circle cx="13.1" cy="209.4" r="0.8" fill="#f6e6c2" opacity="0.53"/><circle cx="575.7" cy="148.2" r="1.0" fill="#f6e6c2" opacity="0.56"/><circle cx="443.2" cy="205.6" r="0.7" fill="#f6e6c2" opacity="0.59"/><circle cx="203.8" cy="77.8" r="1.5" fill="#f6e6c2" opacity="0.55"/><circle cx="448.1" cy="199.5" r="1.7" fill="#f6e6c2" opacity="0.52"/><circle cx="487.8" cy="135.4" r="1.2" fill="#f6e6c2" opacity="0.67"/><circle cx="362.8" cy="142.4" r="1.2" fill="#f6e6c2" opacity="0.81"/><circle cx="555.4" cy="228.9" r="1.7" fill="#f6e6c2" opacity="0.41"/><circle cx="446.4" cy="245.7" r="1.6" fill="#f6e6c2" opacity="0.33"/><circle cx="104.9" cy="119.4" r="0.7" fill="#f6e6c2" opacity="0.39"/><circle cx="67.0" cy="176.7" r="1.5" fill="#f6e6c2" opacity="0.79"/><circle cx="130.5" cy="188.5" r="1.4" fill="#f6e6c2" opacity="0.34"/><circle cx="698.6" cy="251.8" r="0.9" fill="#f6e6c2" opacity="0.82"/><circle cx="320.6" cy="130.8" r="1.8" fill="#f6e6c2" opacity="0.75"/><circle cx="135.9" cy="116.7" r="1.2" fill="#f6e6c2" opacity="0.45"/><circle cx="162.7" cy="88.3" r="1.5" fill="#f6e6c2" opacity="0.26"/><circle cx="442.2" cy="119.0" r="0.6" fill="#f6e6c2" opacity="0.45"/><circle cx="496.7" cy="137.1" r="0.7" fill="#f6e6c2" opacity="0.84"/><circle cx="624.9" cy="252.9" r="0.7" fill="#f6e6c2" opacity="0.41"/><circle cx="40.9" cy="204.3" r="0.9" fill="#f6e6c2" opacity="0.33"/><circle cx="339.4" cy="237.7" r="1.6" fill="#f6e6c2" opacity="0.41"/><circle cx="126.5" cy="239.6" r="1.3" fill="#f6e6c2" opacity="0.67"/><circle cx="79.8" cy="22.5" r="1.4" fill="#f6e6c2" opacity="0.51"/><circle cx="66.5" cy="244.5" r="1.4" fill="#f6e6c2" opacity="0.73"/><circle cx="75.3" cy="223.8" r="0.7" fill="#f6e6c2" opacity="0.77"/><circle cx="363.9" cy="93.5" r="1.3" fill="#f6e6c2" opacity="0.81"/><circle cx="218.9" cy="40.6" r="1.2" fill="#f6e6c2" opacity="0.39"/><circle cx="95.4" cy="48.7" r="0.7" fill="#f6e6c2" opacity="0.37"/><circle cx="253.4" cy="84.9" r="1.5" fill="#f6e6c2" opacity="0.42"/><circle cx="400.1" cy="52.8" r="1.0" fill="#f6e6c2" opacity="0.26"/><circle cx="205.4" cy="11.9" r="1.5" fill="#f6e6c2" opacity="0.58"/><circle cx="157.8" cy="127.6" r="1.7" fill="#f6e6c2" opacity="0.31"/><circle cx="648.8" cy="116.9" r="1.2" fill="#f6e6c2" opacity="0.75"/><circle cx="316.6" cy="135.7" r="1.4" fill="#f6e6c2" opacity="0.84"/><circle cx="277.3" cy="217.7" r="1.4" fill="#f6e6c2" opacity="0.63"/><circle cx="325.7" cy="95.6" r="0.7" fill="#f6e6c2" opacity="0.33"/><circle cx="65.2" cy="194.7" r="0.9" fill="#f6e6c2" opacity="0.35"/><circle cx="75.9" cy="220.0" r="1.6" fill="#f6e6c2" opacity="0.65"/><circle cx="229.9" cy="69.0" r="1.0" fill="#f6e6c2" opacity="0.53"/><circle cx="132.9" cy="120.3" r="0.9" fill="#f6e6c2" opacity="0.83"/><circle cx="768.6" cy="145.9" r="0.9" fill="#f6e6c2" opacity="0.83"/><circle cx="251.4" cy="97.9" r="0.6" fill="#f6e6c2" opacity="0.48"/><circle cx="380.2" cy="134.7" r="0.8" fill="#f6e6c2" opacity="0.55"/><circle cx="13.9" cy="74.6" r="0.7" fill="#f6e6c2" opacity="0.49"/><circle cx="42.5" cy="13.7" r="1.0" fill="#f6e6c2" opacity="0.39"/><circle cx="466.8" cy="141.4" r="1.5" fill="#f6e6c2" opacity="0.64"/>
+<circle cx="160" cy="110" r="120" fill="url(#moglow)"/>
+<circle cx="160" cy="110" r="40" fill="url(#moon)"/>
+<circle cx="172" cy="100" r="7" fill="#e8c97e" opacity=".35"/><circle cx="148" cy="122" r="4" fill="#e8c97e" opacity=".3"/>
+<!-- breathing rings centered on the body -->
+<g fill="none" stroke="#f2b134">
+<circle cx="430" cy="300" r="60" opacity=".30"/>
+<circle cx="430" cy="300" r="110" opacity=".18"/>
+<circle cx="430" cy="300" r="165" opacity=".10"/>
+</g>
+<!-- ground line -->
+<rect y="346" width="800" height="74" fill="#15110b"/>
+<line x1="0" y1="346" x2="800" y2="346" stroke="#2a2016" stroke-width="2"/>
+<!-- reclining figure silhouette -->
+<g fill="#0f0b07">
+<path d="M170 346 q10 -22 40 -22 l360 0 q70 0 92 18 q14 12 -2 14 l-486 0 q-12 0 -4 -10 Z"/>
+</g>
+<g fill="#1b140d">
+<!-- head -->
+<circle cx="600" cy="320" r="20"/>
+<!-- chest mound -->
+<path d="M380 346 q40 -34 96 -30 q40 4 70 14 q-90 22 -166 16 Z"/>
+</g>
+<!-- glowing body-scan points (rotation of consciousness) -->
+<g>
+<circle cx="600" cy="320" r="5.5" fill="#f6c66b"/>
+<circle cx="540" cy="332" r="4.5" fill="#f2b134" opacity=".9"/>
+<circle cx="470" cy="330" r="6" fill="#f6e6c2"/>
+<circle cx="400" cy="336" r="4.5" fill="#f2b134" opacity=".85"/>
+<circle cx="320" cy="338" r="4" fill="#f6c66b" opacity=".8"/>
+<circle cx="240" cy="340" r="4" fill="#f2b134" opacity=".7"/>
+</g>
+</svg></div>
+
+<h2>A typical journey</h2>
+<p>Most guided sessions move through the same gentle stages. You don't have to memorise them — a recording will walk you through — but it helps to know the shape of the journey.</p>
+<ol>
+<li><strong>Settle in.</strong> Lie down comfortably, usually on your back, and let your body grow still. This is your starting point of complete ease.</li>
+<li><strong>Set an intention.</strong> A short, positive resolve — called a <em>sankalpa</em> — planted at the start and revisited at the end. Something simple, like "I am calm and at peace."</li>
+<li><strong>Scan the body.</strong> The guide names each part of the body in turn — fingers, palm, wrist, arm — and your attention rotates through them, releasing each as you go.</li>
+<li><strong>Follow the breath.</strong> Awareness rests on the natural rise and fall of the breath, with no effort to change it. Counting breaths down from a number is common here.</li>
+<li><strong>Notice sensations and images.</strong> You're gently invited to observe feelings or soft mental pictures without holding on to any of them.</li>
+<li><strong>Return slowly.</strong> The intention is repeated, and the guide eases you back to ordinary awareness — or lets you slip straight into sleep.</li>
+</ol>
+
+<h2>What it does for sleep</h2>
+<p>Because Yoga Nidra deliberately triggers the body's relaxation response, it's well suited to the two things that most often keep us awake: a racing mind and a body that won't unwind. Practised at bedtime, it shortens the distance between lying down and letting go. Many people simply don't make it to the end of a session — they're already asleep, which is rather the point.</p>
+<ul>
+<li>It calms an overactive mind without demanding effort or "doing it right."</li>
+<li>It eases physical tension through the body scan.</li>
+<li>It's forgiving — there's no posture to hold and no way to fail.</li>
+</ul>
+
+<div class="callout"><h3>How to try it tonight</h3><p>Find a quiet, dark space and lie down somewhere you won't need to move. Press play on a guided Yoga Nidra session — anywhere from 15 to 45 minutes — and simply follow the voice. If you drift off before the end, wonderful. That was always allowed.</p></div>
+
+<h2>Let a voice carry you</h2>
+<p>The magic of Yoga Nidra is that you never have to do it alone or from memory — you follow a voice. That's the same principle Reverie is built on: a calm narrator to guide you out of the day and into rest, hands-free, with your eyes closed and your screen down.</p>
+<div class="cta"><h2>Follow a calm voice into rest.</h2><p>Reverie reads you to sleep — bedtime stories, meditation and more, hands-free with Sleep Mode.</p><div class="stores"><a class="store-badge js-store" data-store="ios" href="https://apps.apple.com/app/id0000000000" aria-label="Download on the App Store"><svg width="24" height="24" viewBox="0 0 24 24" fill="#f5ecdd"><path d="M16.5 1.6c.1 1-.3 2-.9 2.8-.7.8-1.7 1.4-2.7 1.3-.1-1 .4-2 .9-2.6.7-.8 1.8-1.4 2.7-1.5Zm2.6 16.2c-.5 1.1-.7 1.6-1.3 2.6-.9 1.4-2.1 3.1-3.6 3.1-1.3 0-1.7-.9-3.5-.9s-2.2.8-3.5.9c-1.5 0-2.6-1.5-3.5-2.9-2.5-3.9-2.7-8.4-1.2-10.8 1-1.7 2.7-2.7 4.3-2.7 1.6 0 2.6 1 3.9 1 1.3 0 2-1 3.9-1 1.4 0 2.9.8 3.9 2.1-3.4 1.9-2.9 6.8.6 8.6Z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a><a class="store-badge js-store" data-store="android" href="https://play.google.com/store/apps/details?id=YOUR.PACKAGE.NAME" aria-label="Get it on Google Play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3.6 2.3 13 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Z" fill="#f2b134"/><path d="M16.8 8.6 5.2 2.1 14 11l2.8-2.4Z" fill="#f5ecdd"/><path d="M16.8 15.4 14 13l-8.8 8.9 11.6-6.5Z" fill="#f6c66b"/><path d="m20.4 10.8-3.6-2-3 2.2 3 2.6 3.6-2c.7-.4.7-1.4 0-1.8Z" fill="#c8861f"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a></div></div>
+</article><footer class="page-foot"><a href="#/journal">&larr; Back to the Journal</a> &nbsp;·&nbsp; <a href="#/">Home</a></footer></div></section><section class="route-view" id="view-post-grandmother"><div class="pwrap"><article>
+<span class="eyebrow">Sleep & family</span>
+<h1>The quiet power of a grandmother's bedtime story</h1>
+<div class="byline"><span class="avatar">KJ</span><span>By <b>Kanishka Joshi</b></span><span class="dot">·</span><span>June 12, 2026</span><span class="dot">·</span><span>4 min read</span></div>
+<figure><svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A grandmother reading a glowing storybook to a child by lamplight">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#1d1812"/><stop offset="1" stop-color="#0e0b08"/></linearGradient>
+<radialGradient id="moon" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#fbe6b4"/><stop offset="60%" stop-color="#f2b134"/><stop offset="100%" stop-color="#c8861f"/></radialGradient>
+<radialGradient id="moglow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="rgba(242,177,52,.45)"/><stop offset="100%" stop-color="rgba(242,177,52,0)"/></radialGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#241d15"/><stop offset="1" stop-color="#15110c"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2a2016"/><stop offset="1" stop-color="#120e0a"/></linearGradient>
+<radialGradient id="lamp" cx="50%" cy="40%" r="60%">
+<stop offset="0" stop-color="rgba(246,198,107,.5)"/><stop offset="100%" stop-color="rgba(246,198,107,0)"/></radialGradient>
+</defs>
+<rect width="800" height="420" fill="url(#warm)"/>
+<!-- window with night sky -->
+<rect x="40" y="40" width="180" height="150" rx="8" fill="#11100c"/>
+<rect x="40" y="40" width="180" height="150" rx="8" fill="none" stroke="#3a2e20" stroke-width="4"/>
+<line x1="130" y1="40" x2="130" y2="190" stroke="#3a2e20" stroke-width="3"/>
+<line x1="40" y1="115" x2="220" y2="115" stroke="#3a2e20" stroke-width="3"/>
+<g><circle cx="146.0" cy="159.2" r="1.1" fill="#f6e6c2" opacity="0.45"/><circle cx="197.1" cy="33.7" r="1.5" fill="#f6e6c2" opacity="0.64"/><circle cx="18.3" cy="151.7" r="1.7" fill="#f6e6c2" opacity="0.63"/><circle cx="149.4" cy="147.7" r="0.8" fill="#f6e6c2" opacity="0.56"/><circle cx="105.8" cy="151.6" r="1.6" fill="#f6e6c2" opacity="0.75"/><circle cx="121.0" cy="161.6" r="1.4" fill="#f6e6c2" opacity="0.67"/><circle cx="53.7" cy="13.4" r="0.8" fill="#f6e6c2" opacity="0.47"/><circle cx="29.9" cy="151.8" r="1.3" fill="#f6e6c2" opacity="0.63"/><circle cx="129.0" cy="125.1" r="1.2" fill="#f6e6c2" opacity="0.25"/><circle cx="161.6" cy="136.7" r="1.2" fill="#f6e6c2" opacity="0.57"/><circle cx="135.3" cy="19.4" r="1.5" fill="#f6e6c2" opacity="0.4"/><circle cx="24.1" cy="53.7" r="1.5" fill="#f6e6c2" opacity="0.37"/><circle cx="150.6" cy="175.8" r="1.2" fill="#f6e6c2" opacity="0.48"/><circle cx="101.0" cy="125.6" r="1.5" fill="#f6e6c2" opacity="0.62"/><circle cx="132.1" cy="21.3" r="0.8" fill="#f6e6c2" opacity="0.4"/><circle cx="151.2" cy="60.4" r="1.3" fill="#f6e6c2" opacity="0.26"/></g>
+<circle cx="180" cy="78" r="16" fill="url(#moon)"/>
+<!-- lamp glow -->
+<ellipse cx="560" cy="150" rx="190" ry="170" fill="url(#lamp)"/>
+<!-- floor -->
+<rect y="346" width="800" height="74" fill="#171109"/>
+<line x1="0" y1="346" x2="800" y2="346" stroke="#2c2014" stroke-width="2"/>
+<!-- lamp -->
+<g>
+<rect x="690" y="120" width="6" height="226" fill="#2c2014"/>
+<path d="M660 120 h66 l-12 -34 h-42 Z" fill="#c8861f"/>
+<path d="M660 120 h66 l-12 -34 h-42 Z" fill="#f6c66b" opacity=".5"/>
+<rect x="668" y="346" width="50" height="8" rx="3" fill="#2c2014"/>
+</g>
+<!-- grandmother (left, larger) -->
+<g fill="#0f0b07">
+<path d="M360 346 q-6 -118 70 -150 q70 -28 96 26 q22 44 18 124 Z"/>
+<circle cx="452" cy="172" r="34"/>
+<!-- hair bun -->
+<circle cx="452" cy="150" r="16" fill="#1c150f"/>
+</g>
+<!-- child (right, smaller, leaning in) -->
+<g fill="#140f09">
+<path d="M548 346 q-8 -70 44 -86 q46 -12 58 28 q10 34 6 58 Z"/>
+<circle cx="590" cy="240" r="24"/>
+</g>
+<!-- glowing open book between them -->
+<g transform="translate(500 286)">
+<path d="M0 0 q-46 -20 -86 -6 l0 56 q40 -14 86 6 Z" fill="#2a2016"/>
+<path d="M0 0 q46 -20 86 -6 l0 56 q-40 -14 -86 6 Z" fill="#241d15"/>
+<path d="M0 0 q-46 -20 -86 -6" fill="none" stroke="#f6c66b" stroke-width="2" opacity=".7"/>
+<path d="M0 0 q46 -20 86 -6" fill="none" stroke="#f6c66b" stroke-width="2" opacity=".7"/>
+<ellipse cx="0" cy="6" rx="60" ry="26" fill="url(#lamp)" opacity=".9"/>
+</g>
+</svg><figcaption>Illustration · Reverie</figcaption></figure>
+<p class="lead">Long before screens glowed in our bedrooms, sleep arrived on the sound of a grandmother's voice. That ritual was never just about passing the time — it was doing quiet, important work.</p>
+<p>Ask people about their earliest memories of comfort and a striking number describe the same scene: a dim room, a familiar voice, a story unspooling in the dark. The bedtime story told by a grandparent is one of the oldest human rituals there is. As it slips out of modern routines, it's worth remembering everything it gave us.</p>
+
+<div class="mid-illustration"><svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A grandmother reading a glowing storybook to a child by lamplight">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#1d1812"/><stop offset="1" stop-color="#0e0b08"/></linearGradient>
+<radialGradient id="moon" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#fbe6b4"/><stop offset="60%" stop-color="#f2b134"/><stop offset="100%" stop-color="#c8861f"/></radialGradient>
+<radialGradient id="moglow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="rgba(242,177,52,.45)"/><stop offset="100%" stop-color="rgba(242,177,52,0)"/></radialGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#241d15"/><stop offset="1" stop-color="#15110c"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2a2016"/><stop offset="1" stop-color="#120e0a"/></linearGradient>
+<radialGradient id="lamp" cx="50%" cy="40%" r="60%">
+<stop offset="0" stop-color="rgba(246,198,107,.5)"/><stop offset="100%" stop-color="rgba(246,198,107,0)"/></radialGradient>
+</defs>
+<rect width="800" height="420" fill="url(#warm)"/>
+<!-- window with night sky -->
+<rect x="40" y="40" width="180" height="150" rx="8" fill="#11100c"/>
+<rect x="40" y="40" width="180" height="150" rx="8" fill="none" stroke="#3a2e20" stroke-width="4"/>
+<line x1="130" y1="40" x2="130" y2="190" stroke="#3a2e20" stroke-width="3"/>
+<line x1="40" y1="115" x2="220" y2="115" stroke="#3a2e20" stroke-width="3"/>
+<g><circle cx="146.0" cy="159.2" r="1.1" fill="#f6e6c2" opacity="0.45"/><circle cx="197.1" cy="33.7" r="1.5" fill="#f6e6c2" opacity="0.64"/><circle cx="18.3" cy="151.7" r="1.7" fill="#f6e6c2" opacity="0.63"/><circle cx="149.4" cy="147.7" r="0.8" fill="#f6e6c2" opacity="0.56"/><circle cx="105.8" cy="151.6" r="1.6" fill="#f6e6c2" opacity="0.75"/><circle cx="121.0" cy="161.6" r="1.4" fill="#f6e6c2" opacity="0.67"/><circle cx="53.7" cy="13.4" r="0.8" fill="#f6e6c2" opacity="0.47"/><circle cx="29.9" cy="151.8" r="1.3" fill="#f6e6c2" opacity="0.63"/><circle cx="129.0" cy="125.1" r="1.2" fill="#f6e6c2" opacity="0.25"/><circle cx="161.6" cy="136.7" r="1.2" fill="#f6e6c2" opacity="0.57"/><circle cx="135.3" cy="19.4" r="1.5" fill="#f6e6c2" opacity="0.4"/><circle cx="24.1" cy="53.7" r="1.5" fill="#f6e6c2" opacity="0.37"/><circle cx="150.6" cy="175.8" r="1.2" fill="#f6e6c2" opacity="0.48"/><circle cx="101.0" cy="125.6" r="1.5" fill="#f6e6c2" opacity="0.62"/><circle cx="132.1" cy="21.3" r="0.8" fill="#f6e6c2" opacity="0.4"/><circle cx="151.2" cy="60.4" r="1.3" fill="#f6e6c2" opacity="0.26"/></g>
+<circle cx="180" cy="78" r="16" fill="url(#moon)"/>
+<!-- lamp glow -->
+<ellipse cx="560" cy="150" rx="190" ry="170" fill="url(#lamp)"/>
+<!-- floor -->
+<rect y="346" width="800" height="74" fill="#171109"/>
+<line x1="0" y1="346" x2="800" y2="346" stroke="#2c2014" stroke-width="2"/>
+<!-- lamp -->
+<g>
+<rect x="690" y="120" width="6" height="226" fill="#2c2014"/>
+<path d="M660 120 h66 l-12 -34 h-42 Z" fill="#c8861f"/>
+<path d="M660 120 h66 l-12 -34 h-42 Z" fill="#f6c66b" opacity=".5"/>
+<rect x="668" y="346" width="50" height="8" rx="3" fill="#2c2014"/>
+</g>
+<!-- grandmother (left, larger) -->
+<g fill="#0f0b07">
+<path d="M360 346 q-6 -118 70 -150 q70 -28 96 26 q22 44 18 124 Z"/>
+<circle cx="452" cy="172" r="34"/>
+<!-- hair bun -->
+<circle cx="452" cy="150" r="16" fill="#1c150f"/>
+</g>
+<!-- child (right, smaller, leaning in) -->
+<g fill="#140f09">
+<path d="M548 346 q-8 -70 44 -86 q46 -12 58 28 q10 34 6 58 Z"/>
+<circle cx="590" cy="240" r="24"/>
+</g>
+<!-- glowing open book between them -->
+<g transform="translate(500 286)">
+<path d="M0 0 q-46 -20 -86 -6 l0 56 q40 -14 86 6 Z" fill="#2a2016"/>
+<path d="M0 0 q46 -20 86 -6 l0 56 q-40 -14 -86 6 Z" fill="#241d15"/>
+<path d="M0 0 q-46 -20 -86 -6" fill="none" stroke="#f6c66b" stroke-width="2" opacity=".7"/>
+<path d="M0 0 q46 -20 86 -6" fill="none" stroke="#f6c66b" stroke-width="2" opacity=".7"/>
+<ellipse cx="0" cy="6" rx="60" ry="26" fill="url(#lamp)" opacity=".9"/>
+</g>
+</svg></div>
+
+<h2>A voice that says: you are safe</h2>
+<p>For a small child, the day is loud and large and not always kind. A bedtime story is the moment it all goes quiet. The story matters less than the steadiness behind it — the same voice, the same time, the same warmth, night after night. That predictability is how children learn, deep in their bodies, that the world is safe enough to fall asleep in. A grandmother reading by lamplight isn't just entertaining a child; she's regulating a nervous system.</p>
+
+<h2>The hidden classroom</h2>
+<p>Storytelling is also one of the richest forms of learning we have, precisely because it never feels like learning.</p>
+<ul>
+<li><strong>Language blooms.</strong> Stories carry words and rhythms that everyday chatter rarely does. A child who is read to meets a far wider vocabulary, and absorbs the music of how sentences are built.</li>
+<li><strong>Imagination is exercised.</strong> With no pictures moving for them, children build the castle, the forest, the dragon in their own minds. That act of creation is a muscle, and stories are its training ground.</li>
+<li><strong>Empathy takes root.</strong> To follow a character is to briefly become them — to feel what they feel. It's one of the first ways we learn that other people have inner worlds too.</li>
+</ul>
+
+<h2>Carrying the family forward</h2>
+<p>When a grandmother tells a story, she's rarely just reading from a page. She's passing down the tales she was told, the morals her own grandmother believed in, the cadence of a language and a place. Bedtime becomes a thread connecting three generations in a single quiet room. These are the stories that become <em>our</em> stories — the ones we'll one day tell, in the same hushed voice, to someone small and sleepy.</p>
+
+<blockquote>"A child who is read to at night is given two gifts at once: rest, and roots."</blockquote>
+
+<h2>When grandmother can't be there</h2>
+<p>Families today are scattered across cities and time zones. The grandmother who once sat at the bedside may be a video call and a thousand miles away. The ritual shouldn't have to disappear with the distance.</p>
+<p>That's the gap a gentle, narrated story can fill — not to replace a beloved voice, but to keep the ritual alive on the nights it can't be there. A calm story in the dark, listened to with eyes closed and the screen turned down, offers a child the same soft landing into sleep that generations found in a grandmother's lap. The voice may be new. The comfort is as old as we are.</p>
+<div class="cta"><h2>Keep the bedtime ritual alive.</h2><p>Reverie reads you to sleep — bedtime stories, meditation and more, hands-free with Sleep Mode.</p><div class="stores"><a class="store-badge js-store" data-store="ios" href="https://apps.apple.com/app/id0000000000" aria-label="Download on the App Store"><svg width="24" height="24" viewBox="0 0 24 24" fill="#f5ecdd"><path d="M16.5 1.6c.1 1-.3 2-.9 2.8-.7.8-1.7 1.4-2.7 1.3-.1-1 .4-2 .9-2.6.7-.8 1.8-1.4 2.7-1.5Zm2.6 16.2c-.5 1.1-.7 1.6-1.3 2.6-.9 1.4-2.1 3.1-3.6 3.1-1.3 0-1.7-.9-3.5-.9s-2.2.8-3.5.9c-1.5 0-2.6-1.5-3.5-2.9-2.5-3.9-2.7-8.4-1.2-10.8 1-1.7 2.7-2.7 4.3-2.7 1.6 0 2.6 1 3.9 1 1.3 0 2-1 3.9-1 1.4 0 2.9.8 3.9 2.1-3.4 1.9-2.9 6.8.6 8.6Z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a><a class="store-badge js-store" data-store="android" href="https://play.google.com/store/apps/details?id=YOUR.PACKAGE.NAME" aria-label="Get it on Google Play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3.6 2.3 13 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Z" fill="#f2b134"/><path d="M16.8 8.6 5.2 2.1 14 11l2.8-2.4Z" fill="#f5ecdd"/><path d="M16.8 15.4 14 13l-8.8 8.9 11.6-6.5Z" fill="#f6c66b"/><path d="m20.4 10.8-3.6-2-3 2.2 3 2.6 3.6-2c.7-.4.7-1.4 0-1.8Z" fill="#c8861f"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a></div></div>
+</article><footer class="page-foot"><a href="#/journal">&larr; Back to the Journal</a> &nbsp;·&nbsp; <a href="#/">Home</a></footer></div></section>
 <!-- SLEEP MODE OVERLAY -->
 <div id="sleepOverlay">
   <div class="orb"></div>
@@ -617,6 +1579,89 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('exitSleep').click();});
 
   select(cur);
+})();
+</script>
+
+<!-- ATTRIBUTION + EVENTS: carry UTMs to the stores, fire conversion events -->
+<script>
+(function(){
+  // --- capture & persist UTMs from the incoming URL ---
+  var qs = new URLSearchParams(location.search);
+  var keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  var stored = {};
+  try { stored = JSON.parse(sessionStorage.getItem('reverie_utm') || '{}'); } catch(e){}
+  keys.forEach(function(k){ if(qs.get(k)) stored[k] = qs.get(k); });
+  try { sessionStorage.setItem('reverie_utm', JSON.stringify(stored)); } catch(e){}
+
+  function utmSuffix(){
+    var parts = [];
+    keys.forEach(function(k){ if(stored[k]) parts.push(k+'='+encodeURIComponent(stored[k])); });
+    return parts.length ? '&'+parts.join('&') : '';
+  }
+
+  // --- append UTMs to store links + fire an install-intent event on click ---
+  document.querySelectorAll('.js-store').forEach(function(a){
+    var store = a.getAttribute('data-store');
+    var base = a.getAttribute('href');
+    // Only append if a real store URL is set (skip placeholders gracefully)
+    if (base.indexOf('id0000000000') === -1 && base.indexOf('YOUR.PACKAGE.NAME') === -1){
+      a.setAttribute('href', base + (base.indexOf('?')>-1?'':'?') + utmSuffix().replace(/^&/, base.indexOf('?')>-1?'&':''));
+    }
+    a.addEventListener('click', function(){
+      if (window.gtag) gtag('event','install_click',{store:store, source:stored.utm_source||'direct'});
+      if (window.fbq)  fbq('track','Lead',{content_name:'install_'+store});
+    });
+  });
+
+  // --- waitlist submit (AJAX to Formspree; no page reload) ---
+  var form = document.getElementById('waitlistForm');
+  if (form){
+    var note = document.getElementById('wlNote');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = document.getElementById('wlEmail').value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+        note.textContent = 'Please enter a valid email.'; note.className='wl-note err'; return;
+      }
+      // If still on the placeholder action, just confirm locally so the demo works.
+      if (form.action.indexOf('YOUR_FORM_ID') > -1){
+        note.textContent = 'You\'re on the list! (Connect Formspree to collect these for real.)';
+        note.className='wl-note ok'; form.reset();
+      } else {
+        fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+          .then(function(r){
+            if(r.ok){ note.textContent='You\'re on the list. We\'ll email you at launch.'; note.className='wl-note ok'; form.reset(); }
+            else { note.textContent='Something went wrong — try again.'; note.className='wl-note err'; }
+          }).catch(function(){ note.textContent='Network error — try again.'; note.className='wl-note err'; });
+      }
+      if (window.gtag) gtag('event','waitlist_signup',{source:stored.utm_source||'direct'});
+      if (window.fbq)  fbq('track','CompleteRegistration',{content_name:'detective_waitlist'});
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  var map={'#/privacy':'view-privacy','#/terms':'view-terms','#/journal':'view-journal','#/post/military':'view-post-military','#/post/yoga':'view-post-yoga','#/post/grandmother':'view-post-grandmother'};
+  var home=document.getElementById('view-home');
+  function route(){
+    var h=location.hash;
+    document.querySelectorAll('.route-view').forEach(function(v){v.classList.remove('active');});
+    if(map[h]){
+      home.style.display='none';
+      document.getElementById(map[h]).classList.add('active');
+      window.scrollTo(0,0);
+    }else{
+      home.style.display='';
+      if(h&&h.length>1&&h.indexOf('#/')!==0){
+        var t=document.querySelector(h);
+        if(t){t.scrollIntoView();return;}
+      }
+      window.scrollTo(0,0);
+    }
+  }
+  window.addEventListener('hashchange',route);
+  route();
 })();
 </script>
 </body>
